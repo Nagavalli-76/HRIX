@@ -3,8 +3,9 @@ import { creators } from "@/data/creators";
 import { campaigns } from "@/data/campaigns";
 import { brands } from "@/data/brands";
 import { serviceList } from "@/data/services";
+import { SITE_URL } from "@/lib/seo/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hrixofficial.in";
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

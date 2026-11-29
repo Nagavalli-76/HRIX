@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ExternalLink,
 } from "lucide-react";
+import { SITE_URL } from "@/lib/seo/site";
 import { HrixLogo } from "@/components/brand/HrixLogo";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
@@ -30,8 +31,9 @@ export const metadata: Metadata = {
     title: "Brand System & Visual Guidelines · HRIX",
     description:
       "Official HRIX brand guidelines, design tokens, logo usage, color palette, and typography system.",
-    url: "https://hrixofficial.in/brand-system",
+    url: `${SITE_URL}/brand-system`,
     siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 

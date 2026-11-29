@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { CampaignCard } from "@/components/marketing/CampaignCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `https://hrixofficial.in/brands/${brand.slug}`,
+      url: `${SITE_URL}/brands/${brand.slug}`,
       siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
     },
     twitter: {
       card: "summary",

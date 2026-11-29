@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getFAQSchema, getServiceSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: service.title,
       description: service.metaDescription,
-      url: `https://hrixofficial.in/services/${service.slug}`,
+      url: `${SITE_URL}/services/${service.slug}`,
       siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
       type: "article",
     },
     twitter: {

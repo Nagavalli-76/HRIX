@@ -1,15 +1,20 @@
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://hrixofficial.in";
+import { SITE_URL } from "@/lib/seo/site";
 
 export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "HRIX",
-    url: BASE_URL,
-    logo: `${BASE_URL}/hrix-logo.png`,
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/hrix-logo.png`,
+    sameAs: [
+      "https://www.instagram.com/HRIX_INSTAGRAM_HANDLE_TODO/",
+      "https://www.facebook.com/HRIX_FACEBOOK_HANDLE_TODO/",
+      "https://www.linkedin.com/company/HRIX_LINKEDIN_HANDLE_TODO/",
+    ],
     email: "hrixofficial@gmail.com",
     description:
-      "HRIX is a comprehensive branding, digital marketing, influencer collaboration, and business automation agency.",
+      "HRIX is a digital growth and technology solutions company.",
   };
 }
 
@@ -18,9 +23,9 @@ export function getWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "HRIX",
-    url: BASE_URL,
+    url: SITE_URL,
     description:
-      "HRIX helps businesses grow through branding, influencer collaborations, digital marketing, paid advertising, lead generation, and business automation.",
+      "HRIX helps businesses build their brand, reach their audience and grow through digital marketing, websites, lead generation, creator collaborations and business automation.",
   };
 }
 
@@ -37,7 +42,7 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.path.startsWith("http") ? item.path : `${BASE_URL}${item.path}`,
+      item: item.path.startsWith("http") ? item.path : `${SITE_URL}${item.path}`,
     })),
   };
 }
@@ -56,11 +61,11 @@ export function getServiceSchema({ name, serviceType, description, path }: Servi
     name,
     serviceType,
     description,
-    url: `${BASE_URL}${path}`,
+    url: `${SITE_URL}${path}`,
     provider: {
       "@type": "Organization",
       name: "HRIX",
-      url: BASE_URL,
+      url: SITE_URL,
     },
   };
 }

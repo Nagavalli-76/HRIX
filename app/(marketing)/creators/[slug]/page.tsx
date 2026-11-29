@@ -10,6 +10,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { LockedCreatorDirectory } from "@/components/brand/LockedCreatorDirectory";
 import { formatDate, formatFollowers } from "@/lib/format";
+import { SITE_URL } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,10 +22,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const creator = await getCreator(slug);
   const title = creator ? `${creator.name} · Creator Profile | HRIX` : "Discover Creators · HRIX";
+  const description = creator
+    ? `View ${creator.name}'s creator profile on HRIX.`
+    : "Discover creator profiles on HRIX.";
   return {
     title,
+    description,
     alternates: {
       canonical: `/creators/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/creators/${slug}`,
+      siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
     },
   };
 }

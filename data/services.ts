@@ -32,14 +32,14 @@ export interface ServiceDetail {
 export const servicesData: Record<string, ServiceDetail> = {
   "branding-and-identity": {
     slug: "branding-and-identity",
-    name: "Branding & Brand Identity",
+    name: "Branding",
     title: "Branding & Brand Identity Services | HRIX",
     metaDescription:
       "Craft distinct brand positioning, cohesive visual identities, brand systems, and guidelines that set your business apart in digital and creator-led channels.",
     h1: "Branding & Brand Identity Systems",
     eyebrow: "Brand Architecture & Visual Design",
     summary:
-      "HRIX builds memorable, authentic brand identities that communicate clearly and command authority across modern digital touchpoints, campaigns, and creator collaborations.",
+      "HRIX develops brand identities and positioning for use across websites, campaigns and creator collaborations.",
     targetAudience: [
       "Emerging direct-to-consumer (D2C) brands preparing for multi-channel scaling.",
       "High-growth startups seeking a consistent, professional market presence.",
@@ -119,7 +119,7 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "influencer-marketing": {
     slug: "influencer-marketing",
-    name: "Influencer Marketing & Creator Collaborations",
+    name: "Influencer Marketing",
     title: "Influencer Marketing & Creator Collaborations | HRIX",
     metaDescription:
       "Connect with vetted creators, manage end-to-end influencer campaigns, streamline rate cards, and achieve measurable reach and brand trust.",
@@ -206,7 +206,7 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "digital-marketing-advertising": {
     slug: "digital-marketing-advertising",
-    name: "Digital Marketing & Paid Advertising",
+    name: "Performance Marketing (Meta & Google Ads)",
     title: "Digital Marketing & Paid Advertising Services | HRIX",
     metaDescription:
       "Drive profitable customer acquisition with performance marketing, search advertising, paid social campaigns, and data-driven ad management.",
@@ -234,7 +234,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         title: "Creative Testing & Copywriting",
         description:
-          "High-converting ad angles, hook variations, copy variants, and responsive visual creative iterations.",
+          "Ad concepts, headline and copy variations, and visual creative prepared for campaign testing.",
       },
       {
         title: "Analytics, Attribution & ROAS Tracking",
@@ -293,10 +293,10 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "social-media-marketing": {
     slug: "social-media-marketing",
-    name: "Social Media Marketing & Brand Visibility",
+    name: "Social Media",
     title: "Social Media Marketing & Brand Visibility | HRIX",
     metaDescription:
-      "Build brand authority, community loyalty, and consistent digital visibility across Instagram, LinkedIn, and video-first social channels.",
+      "Manage content and communication across social channels, including Instagram, LinkedIn and video platforms.",
     h1: "Social Media Marketing & Brand Visibility",
     eyebrow: "Organic Growth & Content Strategy",
     summary:
@@ -321,7 +321,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         title: "Publishing Calendar & Schedule Management",
         description:
-          "Consistent publishing pipelines ensuring frequent, timely visibility during peak audience activity windows.",
+          "Publishing schedules that organize content across agreed channels and dates.",
       },
       {
         title: "Community Moderation & Engagement",
@@ -352,19 +352,19 @@ export const servicesData: Record<string, ServiceDetail> = {
         step: "04",
         title: "Publishing & Insight Iteration",
         description:
-          "Posts are distributed and analyzed weekly to double down on formats generating the highest organic saves, shares, and inquiries.",
+          "Posts are distributed and reviewed weekly to identify formats that receive engagement and enquiries.",
       },
     ],
     faqs: [
       {
         question: "Which social media platforms are most effective for our industry?",
         answer:
-          "Consumer and lifestyle brands typically see the highest engagement on Instagram and YouTube, while B2B, SaaS, and professional services excel on LinkedIn and X.",
+          "Platform fit depends on your audience and goals. Consumer brands often use Instagram and YouTube, while many B2B and professional teams use LinkedIn.",
       },
       {
         question: "Do you handle both graphic design and video editing?",
         answer:
-          "Yes. Our workflows encompass short-form video editing, visual carousels, branded infographics, and compelling copy captions.",
+          "Yes. Our workflows can include short-form video editing, visual carousels, branded infographics, and clear copy captions.",
       },
       {
         question: "How do you ensure our brand tone of voice remains consistent?",
@@ -380,10 +380,10 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "lead-generation": {
     slug: "lead-generation",
-    name: "Lead Generation & Campaign Management",
+    name: "Lead Generation",
     title: "Lead Generation & Campaign Management Services | HRIX",
     metaDescription:
-      "Generate qualified sales leads through targeted campaigns, high-converting landing funnels, automated qualification, and CRM integration.",
+      "Capture and organize sales enquiries through targeted campaigns, landing pages, qualification steps, and CRM integration.",
     h1: "Lead Generation & Campaign Management",
     eyebrow: "B2B & High-Value Consumer Pipeline",
     summary:
@@ -396,9 +396,9 @@ export const servicesData: Record<string, ServiceDetail> = {
     ],
     deliverables: [
       {
-        title: "High-Converting Lead Funnels",
+        title: "Lead Capture Funnels",
         description:
-          "Tailored landing pages, multi-step qualification questionnaires, and friction-free lead capture mechanisms.",
+          "Landing pages, qualification questionnaires, and straightforward enquiry forms.",
       },
       {
         title: "Intent-Based Campaign Management",
@@ -421,13 +421,13 @@ export const servicesData: Record<string, ServiceDetail> = {
         step: "01",
         title: "Ideal Customer Profile (ICP) Definition",
         description:
-          "We document your highest-margin customer personas, pain points, purchasing triggers, and qualifying criteria.",
+          "We document your target audience, customer needs, purchasing considerations, and qualifying criteria.",
       },
       {
         step: "02",
         title: "Offer & Funnel Construction",
         description:
-          "We craft compelling lead magnets, conversion-focused landing pages, and interactive qualification forms.",
+          "We prepare relevant information offers, landing pages, and qualification forms.",
       },
       {
         step: "03",
@@ -467,14 +467,14 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "business-systems-automation": {
     slug: "business-systems-automation",
-    name: "Business Systems & Workflow Automation",
+    name: "CRM & Automation",
     title: "Business Systems & Workflow Automation Services | HRIX",
     metaDescription:
       "Automate repetitive operational tasks, streamline client onboarding, integrate CRMs and payment gateways, and build scalable custom internal systems.",
     h1: "Business Systems & Workflow Automation",
     eyebrow: "Operational Efficiency & Modern Tooling",
     summary:
-      "Eliminate repetitive manual tasks, reduce human error, and connect your business tools into seamless automated workflows that run 24/7 without friction.",
+      "Reduce repetitive manual tasks by connecting business tools through documented automated workflows.",
     targetAudience: [
       "Growing companies struggling with disjointed software tools and manual spreadsheets.",
       "Service businesses losing time on repetitive onboarding, invoicing, and reporting.",
@@ -554,16 +554,16 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "website-design-development": {
     slug: "website-design-development",
-    name: "Website Design & Development",
+    name: "Website Development",
     title: "Website Design & Custom Web Development | HRIX",
     metaDescription:
       "Fast, responsive, SEO-ready Next.js web applications and marketing websites engineered for high conversions, performance, and accessibility.",
     h1: "Website Design & Custom Web Development",
     eyebrow: "Full-Stack Web Engineering & UI/UX",
     summary:
-      "HRIX engineers blazing-fast, visually stunning, conversion-focused websites and web applications with Next.js, TypeScript, Tailwind CSS, and robust backend integrations.",
+      "HRIX builds responsive, accessible websites and web applications with clear content, reliable technology and useful customer journeys.",
     targetAudience: [
-      "Brands needing a modern, premium digital presence that outclasses competitors.",
+      "Businesses that need a current, professional digital presence.",
       "Businesses replacing sluggish WordPress sites with fast, secure modern web apps.",
       "Startups requiring custom portal functionality, authentication, and database connectivity.",
       "Companies demanding high Google PageSpeed scores, technical SEO, and mobile excellence.",
@@ -577,7 +577,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         title: "Full-Stack Next.js Architecture",
         description:
-          "Server-side rendering (SSR), static site generation (SSG), React 19, TypeScript, and Tailwind CSS for peak performance.",
+          "Server-side rendering (SSR), static site generation (SSG), React, TypeScript, and Tailwind CSS based on project needs.",
       },
       {
         title: "Technical SEO & Core Web Vitals Optimization",
@@ -620,7 +620,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         question: "Why does HRIX build websites with Next.js rather than traditional CMSs?",
         answer:
-          "Next.js provides enterprise-grade performance, instantaneous page loads, superior Core Web Vitals, tight security, and the flexibility to add custom web applications without plugin bloat.",
+          "Next.js supports server-rendered pages, structured metadata, and custom web application features; performance and security depend on the implementation.",
       },
       {
         question: "Is technical SEO built into the website from day one?",
@@ -639,6 +639,136 @@ export const servicesData: Record<string, ServiceDetail> = {
       "digital-marketing-advertising",
     ],
   },
+  "creative-design": {
+    slug: "creative-design", name: "Creative Design", title: "Creative Design Services | HRIX",
+    metaDescription: "Posters, banners and graphics for brand communication, digital campaigns and property advertisements.",
+    h1: "Creative Design for Digital Campaigns", eyebrow: "Visual Communication & Campaign Assets",
+    summary: "HRIX creates posters, banners and digital graphics that support a consistent brand identity and communicate campaign offers clearly.",
+    targetAudience: ["Businesses that need campaign and social media artwork.", "Teams building a consistent visual identity across channels."],
+    deliverables: [
+      { title: "Campaign Graphics", description: "Digital posters, banners and graphics prepared for agreed campaign placements." },
+      { title: "Social Media Assets", description: "Reusable post and story designs aligned with brand colors, typography and messaging." },
+      { title: "Brand Templates", description: "Editable layouts that help teams prepare recurring communications consistently." },
+    ],
+    workflow: [
+      { step: "01", title: "Brief & Brand Review", description: "Confirm the audience, message, format and existing brand guidelines." },
+      { step: "02", title: "Design Direction", description: "Prepare a visual direction and draft assets for review." },
+      { step: "03", title: "Review & Refinement", description: "Apply feedback and prepare approved sizes and formats." },
+      { step: "04", title: "Asset Handover", description: "Deliver final graphics in formats agreed for the campaign." },
+    ],
+    faqs: [
+      { question: "What types of graphics can you create?", answer: "We create digital posters, banners, social media assets and campaign graphics based on the agreed brief." },
+      { question: "Can designs follow our existing brand identity?", answer: "Yes. We use your supplied brand guidelines, logos, colors and fonts when preparing campaign materials." },
+    ],
+    relatedSlugs: ["branding-and-identity", "social-media-marketing", "video-production"],
+  },
+  "video-production": {
+    slug: "video-production", name: "Video Production", title: "Video Production Services | HRIX",
+    metaDescription: "Short-form video production and editing for social campaigns, product stories and property walkthroughs.",
+    h1: "Video Production & Editing", eyebrow: "Short-Form Video & Campaign Content",
+    summary: "HRIX plans and edits short-form videos for digital channels, including reels, product stories and property walkthroughs.",
+    targetAudience: ["Businesses preparing video content for digital campaigns.", "Property and hospitality teams presenting spaces and services."],
+    deliverables: [
+      { title: "Video Planning", description: "Content outlines and shot guidance for the agreed video format and audience." },
+      { title: "Editing & Captions", description: "Edited short-form video with captions, titles and supplied brand elements." },
+      { title: "Platform Versions", description: "Exports sized for the social and digital placements included in the brief." },
+    ],
+    workflow: [
+      { step: "01", title: "Brief & Footage Review", description: "Confirm the purpose, audience, platform and available footage." },
+      { step: "02", title: "Edit Assembly", description: "Organize clips into a clear sequence with titles and captions." },
+      { step: "03", title: "Review & Revisions", description: "Share a draft and apply the agreed review feedback." },
+      { step: "04", title: "Final Delivery", description: "Export approved versions for the selected channels." },
+    ],
+    faqs: [
+      { question: "Can you edit footage we already have?", answer: "Yes. We can work from supplied footage and confirm format and quality requirements before editing." },
+      { question: "Do you create property walkthrough videos?", answer: "Yes. Walkthrough editing can be scoped for real estate and property promotion." },
+    ],
+    relatedSlugs: ["creative-design", "social-media-marketing", "digital-marketing-advertising"],
+  },
+  seo: {
+    slug: "seo", name: "SEO", title: "Search Engine Optimization Services | HRIX",
+    metaDescription: "Technical and on-page search optimization to improve site structure, content relevance and local visibility.",
+    h1: "Search Engine Optimization", eyebrow: "Technical, On-Page & Local Search",
+    summary: "HRIX improves website structure, page content and local search details to help customers find relevant business information.",
+    targetAudience: ["Businesses improving organic search visibility.", "Local companies seeking clearer search listings and location information."],
+    deliverables: [
+      { title: "Technical Review", description: "Review indexability, page structure, metadata and site navigation." },
+      { title: "On-Page Recommendations", description: "Recommendations for page titles, headings, content and internal links." },
+      { title: "Local Search Setup", description: "Support for local business details and location-specific page information." },
+    ],
+    workflow: [
+      { step: "01", title: "Site Review", description: "Review current pages, search appearance and technical setup." },
+      { step: "02", title: "Keyword & Content Mapping", description: "Map relevant search themes to existing or planned pages." },
+      { step: "03", title: "Optimization", description: "Apply or document technical and on-page improvements." },
+      { step: "04", title: "Reporting", description: "Review changes and available search performance data." },
+    ],
+    faqs: [
+      { question: "Does SEO guarantee a search ranking?", answer: "No. Search positions depend on many factors outside any provider's control; SEO work focuses on relevant site improvements." },
+      { question: "Can you help with local visibility?", answer: "Yes. Work can include location details, local page content and technical updates for local search." },
+    ],
+    relatedSlugs: ["website-design-development", "analytics-reporting", "lead-generation"],
+  },
+  "whatsapp-marketing": {
+    slug: "whatsapp-marketing", name: "WhatsApp Marketing", title: "WhatsApp Marketing Services | HRIX",
+    metaDescription: "Plan WhatsApp customer communications for enquiry handling, updates and opted-in campaign conversations.",
+    h1: "WhatsApp Marketing & Customer Communication", eyebrow: "Customer Enquiries & Follow-Up",
+    summary: "HRIX helps businesses organize WhatsApp customer communication for enquiries, service updates and follow-up workflows.",
+    targetAudience: ["Businesses handling customer enquiries through WhatsApp.", "Teams that need a consistent process for customer updates and follow-up."],
+    deliverables: [
+      { title: "Communication Planning", description: "Define message types, customer journeys and response responsibilities." },
+      { title: "Enquiry Handling Flow", description: "Organize enquiry routing, response templates and follow-up steps." },
+      { title: "Campaign Support", description: "Prepare customer communication for appropriate opted-in audiences." },
+    ],
+    workflow: [
+      { step: "01", title: "Current Flow Review", description: "Understand how enquiries and customer updates are handled today." },
+      { step: "02", title: "Message & Routing Plan", description: "Set communication templates and team routing requirements." },
+      { step: "03", title: "Setup & Review", description: "Configure the agreed workflow using the client's available tools." },
+      { step: "04", title: "Team Handover", description: "Document response steps and ownership for ongoing use." },
+    ],
+    faqs: [
+      { question: "Can WhatsApp support enquiry follow-up?", answer: "Yes. We can plan message templates and routing steps for customer enquiries and follow-up." },
+      { question: "Do you send unsolicited messages?", answer: "Campaigns should use appropriate customer consent and follow applicable platform requirements." },
+    ],
+    relatedSlugs: ["lead-generation", "business-systems-automation", "social-media-marketing"],
+  },
+  "analytics-reporting": {
+    slug: "analytics-reporting", name: "Analytics & Reporting", title: "Analytics & Reporting Services | HRIX",
+    metaDescription: "Campaign and website reporting to support lead tracking, performance review and marketing decisions.",
+    h1: "Analytics & Reporting", eyebrow: "Campaign Measurement & Business Insights",
+    summary: "HRIX organizes campaign and website performance data into clear reports for reviewing leads, engagement and marketing activity.",
+    targetAudience: ["Teams that need a regular view of campaign activity and outcomes.", "Businesses connecting marketing activity with customer enquiries."],
+    deliverables: [
+      { title: "Measurement Plan", description: "Define relevant campaign events, lead sources and reporting requirements." },
+      { title: "Campaign Reporting", description: "Summarize available campaign performance data and key changes over time." },
+      { title: "Lead Tracking", description: "Organize source and status tracking for customer enquiries." },
+    ],
+    workflow: [
+      { step: "01", title: "Goals & Data Review", description: "Confirm business questions and available analytics sources." },
+      { step: "02", title: "Tracking Plan", description: "Map campaign links, enquiry events and reporting fields." },
+      { step: "03", title: "Report Preparation", description: "Build a concise report from the approved data sources." },
+      { step: "04", title: "Review & Next Steps", description: "Discuss findings and identify practical campaign adjustments." },
+    ],
+    faqs: [
+      { question: "What can a campaign report include?", answer: "Depending on connected sources, reports can summarize reach, engagement, traffic, enquiries and campaign activity." },
+      { question: "Can you track real estate enquiries?", answer: "Yes. Enquiry source and campaign tracking can be included when the relevant forms and analytics are available." },
+    ],
+    relatedSlugs: ["digital-marketing-advertising", "lead-generation", "seo"],
+  },
 };
 
-export const serviceList = Object.values(servicesData);
+const SERVICE_ORDER = [
+  "branding-and-identity",
+  "social-media-marketing",
+  "creative-design",
+  "video-production",
+  "digital-marketing-advertising",
+  "lead-generation",
+  "website-design-development",
+  "seo",
+  "business-systems-automation",
+  "whatsapp-marketing",
+  "influencer-marketing",
+  "analytics-reporting",
+];
+
+export const serviceList = SERVICE_ORDER.map((slug) => servicesData[slug]);

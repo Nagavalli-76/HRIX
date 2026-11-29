@@ -4,6 +4,7 @@ import { PricingTiers } from "@/components/marketing/PricingTiers";
 import { creatorPlans } from "@/data/pricing";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "Creator Membership & Pricing Plans · HRIX",
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
     title: "Creator Membership & Pricing Plans · HRIX",
     description:
       "Affordable creator membership plans starting from ₹99/month. Build a verified profile, receive bio and portfolio optimization, and unlock brand partnership access.",
-    url: "https://hrixofficial.in/pricing",
+    url: `${SITE_URL}/pricing`,
     siteName: "HRIX",
+    images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 

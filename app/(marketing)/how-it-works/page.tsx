@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getFAQSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "How It Works | Creator & Brand Collaboration Process · HRIX",
@@ -18,8 +19,9 @@ export const metadata: Metadata = {
     title: "How It Works | Creator & Brand Collaboration Process · HRIX",
     description:
       "Understand the step-by-step HRIX workflow: creator onboarding, brand campaign matching, content approval, milestone tracking, and secure payment disbursements.",
-    url: "https://hrixofficial.in/how-it-works",
+    url: `${SITE_URL}/how-it-works`,
     siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 

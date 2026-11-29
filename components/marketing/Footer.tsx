@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { HrixLogo } from "@/components/brand/HrixLogo";
 import { accountNav, companyNav, primaryNav, servicesNav, type NavItem } from "@/lib/navigation";
 
@@ -29,8 +30,7 @@ export function Footer() {
         <div className="max-w-xs">
           <HrixLogo variant="footer" href="/" />
           <p className="mt-5 text-sm text-muted leading-relaxed">
-            HRIX is a branding, digital marketing, influencer collaboration, and
-            business automation agency and creator network.
+            HRIX is a digital growth and technology solutions company.
           </p>
           <div className="mt-4 text-xs text-faint">
             Official contact:{" "}
@@ -41,6 +41,20 @@ export function Footer() {
               hrixofficial@gmail.com
             </a>
           </div>
+          <a href="https://hrixofficial.in" className="mt-2 inline-block text-xs text-muted hover:text-ink">
+            hrixofficial.in
+          </a>
+          <nav aria-label="Social media" className="mt-5 flex items-center gap-3">
+            <a href="https://www.instagram.com/HRIX_INSTAGRAM_HANDLE_TODO/" target="_blank" rel="noreferrer" aria-label="Instagram (handle to be supplied)" className="text-muted transition-colors hover:text-ink">
+              <Instagram className="h-5 w-5" aria-hidden />
+            </a>
+            <a href="https://www.facebook.com/HRIX_FACEBOOK_HANDLE_TODO/" target="_blank" rel="noreferrer" aria-label="Facebook (handle to be supplied)" className="text-muted transition-colors hover:text-ink">
+              <Facebook className="h-5 w-5" aria-hidden />
+            </a>
+            <a href="https://www.linkedin.com/company/HRIX_LINKEDIN_HANDLE_TODO/" target="_blank" rel="noreferrer" aria-label="LinkedIn (handle to be supplied)" className="text-muted transition-colors hover:text-ink">
+              <Linkedin className="h-5 w-5" aria-hidden />
+            </a>
+          </nav>
         </div>
         <FooterColumn title="Platform" items={primaryNav} />
         <FooterColumn title="Services" items={servicesNav} />

@@ -21,10 +21,10 @@ export function HowItWorks() {
     <section id="how-it-works" aria-labelledby="how-heading" className="border-t border-line/70">
       <div className="container-page py-16 md:py-24">
         <h2 id="how-heading" className="text-headline max-w-xl">
-          How HRIX works
+          Creator and brand collaboration journeys
         </h2>
         <p className="mt-4 max-w-xl text-muted">
-          The same journey, built for both sides of a collaboration.
+          A clear view of the steps each side follows on HRIX.
         </p>
 
         <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">

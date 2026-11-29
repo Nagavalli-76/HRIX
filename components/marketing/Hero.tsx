@@ -1,16 +1,5 @@
 import { HrixLogo } from "@/components/brand/HrixLogo";
 import { Button } from "@/components/ui/Button";
-import { HeroNetwork } from "@/components/marketing/HeroNetwork";
-
-const JOURNEY = [
-  "Discover",
-  "Match",
-  "Collaborate",
-  "Create",
-  "Measure",
-  "Pay",
-  "Grow",
-] as const;
 
 export function Hero() {
   return (
@@ -28,25 +17,27 @@ export function Hero() {
       <div className="container-page pt-12 md:pt-16">
         <HrixLogo variant="hero" priority />
 
-        <h1 id="hero-heading" className="text-display mt-8 md:mt-10">
-          The Creator × Brand Growth Network
+        <p className="mt-5 text-sm font-medium uppercase tracking-[0.16em] text-orange-300">
+          Digital Growth &amp; Technology Solutions
+        </p>
+        <h1 id="hero-heading" className="text-display mt-4 md:mt-6">
+          Build Your Brand. Reach Your Audience. Grow Your Business.
         </h1>
 
-        <div className="mt-10 grid items-center gap-12 pb-16 lg:mt-12 lg:grid-cols-[5fr_7fr] lg:gap-8 lg:pb-20">
+        <div className="mt-8 max-w-3xl pb-16 lg:mt-10 lg:pb-20">
           <div>
             <p className="max-w-[32rem] text-lg text-muted md:text-xl">
-              HRIX helps creators build professional profiles, improve their
-              positioning and connect with relevant brand opportunities —
-              while giving brands a structured way to discover and
-              collaborate with creators.
+              HRIX is a digital growth and technology solutions company helping
+              businesses establish their digital presence, connect with potential
+              customers and generate business opportunities.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/register?role=creator" size="lg">
-                Join as Creator
+              <Button href="/contact" size="lg">
+                Let&apos;s Grow Your Business
               </Button>
-              <Button href="/brands" variant="secondary" size="lg">
-                Explore for Brands
+              <Button href="/register?role=creator" variant="secondary" size="lg">
+                Join as Creator
               </Button>
             </div>
 
@@ -54,28 +45,7 @@ export function Hero() {
               Creator membership from ₹99/month
             </p>
           </div>
-
-          <HeroNetwork />
         </div>
-      </div>
-
-      <div className="border-t border-line/70 bg-canvas/40">
-        <ol
-          aria-label="The HRIX journey"
-          className="container-page flex flex-wrap items-center gap-x-3 gap-y-2 py-6 text-sm text-muted"
-        >
-          {JOURNEY.map((step, index) => (
-            <li key={step} className="flex items-center gap-3">
-              <span>{step}</span>
-              {index < JOURNEY.length - 1 ? (
-                <span
-                  aria-hidden
-                  className="h-px w-5 bg-line-strong sm:w-10"
-                />
-              ) : null}
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

@@ -1,28 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, Layers, Megaphone, Users, Target, Cpu, Globe } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles, Layers, Megaphone, Users, Target, Cpu, Globe, Palette, Video, Search, MessageCircle, BarChart3 } from "lucide-react";
 import { serviceList } from "@/data/services";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Agency & Growth Services | HRIX",
+    absolute: "Services | HRIX Digital Growth & Technology Solutions",
   },
   description:
-    "Explore HRIX services: branding, influencer marketing, digital advertising, social media visibility, lead generation, custom business automation, and web development.",
+    "Explore HRIX services across branding, creative design, video, digital marketing, websites, search, lead generation and business automation.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Agency & Growth Services | HRIX",
+    title: "Services | HRIX Digital Growth & Technology Solutions",
     description:
-      "Explore HRIX services: branding, influencer marketing, digital advertising, social media visibility, lead generation, custom business automation, and web development.",
-    url: "https://hrixofficial.in/services",
+      "Explore HRIX services across branding, creative design, video, digital marketing, websites, search, lead generation and business automation.",
+    url: `${SITE_URL}/services`,
     siteName: "HRIX",
+    images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 
@@ -34,7 +36,27 @@ const SERVICE_ICONS: Record<string, typeof Sparkles> = {
   "lead-generation": Target,
   "business-systems-automation": Cpu,
   "website-design-development": Globe,
+  "creative-design": Palette,
+  "video-production": Video,
+  seo: Search,
+  "whatsapp-marketing": MessageCircle,
+  "analytics-reporting": BarChart3,
 };
+
+const SERVICE_TABLE_ROWS = [
+  ["Branding", "Brand identity and positioning", "Project branding"],
+  ["Social Media", "Account management and content strategy", "Project promotion"],
+  ["Creative Design", "Posters, banners and graphics", "Plot and property advertisements"],
+  ["Video Production", "Reels and cinematic editing", "Property walkthroughs"],
+  ["Performance Marketing", "Meta and Google Ads", "Buyer acquisition campaigns"],
+  ["Lead Generation", "Enquiry capture systems", "Potential buyer enquiries"],
+  ["Website Development", "Websites and landing pages", "Property project websites"],
+  ["SEO", "Search optimization", "Local property visibility"],
+  ["CRM & Automation", "Lead management workflows", "Buyer follow-up systems"],
+  ["WhatsApp Marketing", "Customer communication", "Enquiry handling"],
+  ["Influencer Marketing", "Creator collaborations", "Local project promotion"],
+  ["Analytics & Reporting", "Campaign performance analysis", "Lead and campaign tracking"],
+] as const;
 
 export default function ServicesIndexPage() {
   const breadcrumbSchema = getBreadcrumbSchema([
@@ -51,14 +73,37 @@ export default function ServicesIndexPage() {
         {/* Header Section */}
         <div className="mx-auto max-w-3xl text-center">
           <Badge tone="violet" className="mb-4">
-            End-to-End Growth Solutions
+            Digital Growth & Technology Solutions
           </Badge>
-          <h1 className="text-display">Services Engineered for Modern Business Growth</h1>
+          <h1 className="text-display">Digital services for business growth</h1>
           <p className="mt-5 text-lg text-muted">
-            From establishing market authority through branding and creator partnerships to
-            deploying high-converting web applications and automated business workflows.
+            Our services apply across industries, with examples of how they work for real estate.
           </p>
         </div>
+
+        <section aria-labelledby="service-mapping-heading" className="mt-14">
+          <h2 id="service-mapping-heading" className="sr-only">Service applications</h2>
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead className="bg-surface-raised text-ink">
+                <tr>
+                  {["Service", "What HRIX delivers", "Real estate application"].map((heading) => (
+                    <th key={heading} scope="col" className="px-5 py-4 font-semibold">{heading}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {SERVICE_TABLE_ROWS.map(([service, delivery, application]) => (
+                  <tr key={service} className="border-t border-line/70 text-muted">
+                    <th scope="row" className="px-5 py-4 font-medium text-ink">{service}</th>
+                    <td className="px-5 py-4">{delivery}</td>
+                    <td className="px-5 py-4">{application}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Services Grid */}
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -123,12 +168,15 @@ export default function ServicesIndexPage() {
           })}
         </div>
 
+        <p className="mx-auto mt-14 max-w-3xl text-center text-lg font-medium text-ink">
+          Connect every stage of digital marketing with measurable business opportunities.
+        </p>
+
         {/* Bottom CTA Banner */}
         <div className="mt-20 rounded-2xl border border-line bg-gradient-to-br from-surface to-surface-raised p-8 text-center md:p-12">
           <h2 className="text-headline">Have a specific project in mind?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted">
-            Whether you need a dedicated influencer campaign, a brand overhaul, or custom workflow
-            automation, our team is ready to discuss your goals.
+            Tell us about your business goals and the audience you want to reach.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href="/contact" size="lg">

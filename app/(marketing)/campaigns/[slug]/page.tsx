@@ -10,6 +10,7 @@ import { MatchScore } from "@/components/ui/MatchScore";
 import { formatDate, formatInr } from "@/lib/format";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `https://hrixofficial.in/campaigns/${campaign.slug}`,
+      url: `${SITE_URL}/campaigns/${campaign.slug}`,
       siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
     },
     twitter: {
       card: "summary",

@@ -6,21 +6,28 @@ export interface NavItem {
 /** Public website navigation. Shared by the navbar, mobile menu and footer. */
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Process", href: "/#process" },
   { label: "Creators", href: "/creators" },
   { label: "Campaigns", href: "/campaigns" },
   { label: "For Brands", href: "/brands" },
-  { label: "How It Works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const servicesNav: NavItem[] = [
-  { label: "Branding & Identity", href: "/services/branding-and-identity" },
+  { label: "Branding", href: "/services/branding-and-identity" },
   { label: "Influencer Marketing", href: "/services/influencer-marketing" },
-  { label: "Digital Marketing & Ads", href: "/services/digital-marketing-advertising" },
-  { label: "Social Media Marketing", href: "/services/social-media-marketing" },
+  { label: "Performance Marketing", href: "/services/digital-marketing-advertising" },
+  { label: "Social Media", href: "/services/social-media-marketing" },
+  { label: "Creative Design", href: "/services/creative-design" },
+  { label: "Video Production", href: "/services/video-production" },
   { label: "Lead Generation", href: "/services/lead-generation" },
-  { label: "Business Automation", href: "/services/business-systems-automation" },
+  { label: "SEO", href: "/services/seo" },
+  { label: "CRM & Automation", href: "/services/business-systems-automation" },
+  { label: "WhatsApp Marketing", href: "/services/whatsapp-marketing" },
   { label: "Website Development", href: "/services/website-design-development" },
+  { label: "Analytics & Reporting", href: "/services/analytics-reporting" },
 ];
 
 export const companyNav: NavItem[] = [

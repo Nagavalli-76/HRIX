@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "Brands & Campaign Partners · HRIX",
@@ -17,8 +18,9 @@ export const metadata: Metadata = {
     title: "Brands & Campaign Partners · HRIX",
     description:
       "Discover brands collaborating with verified creators on HRIX. Launch targeted influencer campaigns and manage collaborations effortlessly.",
-    url: "https://hrixofficial.in/brands",
+    url: `${SITE_URL}/brands`,
     siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 

@@ -40,18 +40,23 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-canvas/70 backdrop-blur-xl">
-      <div className="container-page flex h-nav items-center justify-between gap-6">
-        <HrixLogo variant="navbar" href="/" priority />
+      <div className="container-page flex h-nav items-center justify-between gap-3">
+        <div className="flex shrink-0 items-center gap-3">
+          <HrixLogo variant="navbar" href="/" priority />
+          <span className="hidden max-w-32 text-[10px] font-medium leading-tight text-muted xl:block">
+            Digital Growth &amp; Technology Solutions
+          </span>
+        </div>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0">
             {primaryNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                    "rounded-md px-2.5 py-2 text-sm font-medium transition-colors",
                     isActive(item.href)
                       ? "bg-white/[0.06] text-ink"
                       : "text-muted hover:bg-white/5 hover:text-ink",

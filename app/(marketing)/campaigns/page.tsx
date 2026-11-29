@@ -4,6 +4,7 @@ import { CampaignCard } from "@/components/marketing/CampaignCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "Open Creator Campaigns & Brand Collaborations · HRIX",
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
     title: "Open Creator Campaigns & Brand Collaborations · HRIX",
     description:
       "Explore active creator campaigns from verified brands. Filter by category, platform, and compensation models on the HRIX network.",
-    url: "https://hrixofficial.in/campaigns",
+    url: `${SITE_URL}/campaigns`,
     siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 

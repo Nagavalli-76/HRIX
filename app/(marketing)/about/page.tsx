@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: {
@@ -20,8 +21,9 @@ export const metadata: Metadata = {
     title: "About HRIX | Digital Agency & Creator Growth Network",
     description:
       "Learn about HRIX — bridging the gap between brands, creators, and modern digital growth through structured collaborations, marketing systems, and transparent technology.",
-    url: "https://hrixofficial.in/about",
+    url: `${SITE_URL}/about`,
     siteName: "HRIX",
+      images: [`${SITE_URL}/brand/hrix-logo.png`],
   },
 };
 
