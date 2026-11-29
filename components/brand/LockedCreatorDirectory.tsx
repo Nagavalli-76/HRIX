@@ -43,7 +43,7 @@ export function LockedCreatorDirectory({
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-4 w-4 text-violet-soft shrink-0" />
-              <span>Inspect verified platform engagement & audience statistics</span>
+              <span>Browse creator profiles by category, city and platform.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-4 w-4 text-violet-soft shrink-0" />
@@ -53,8 +53,8 @@ export function LockedCreatorDirectory({
         </GlassCard>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Button href="/register?role=brand" size="lg">
-            Join HRIX as a Brand
+          <Button href="/request-brand-access" size="lg">
+            Request brand access
           </Button>
           <Button href="/login?redirect=/creators" variant="secondary" size="lg">
             Log in as a Brand

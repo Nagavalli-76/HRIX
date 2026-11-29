@@ -1,39 +1,41 @@
 import { ShieldCheck, Sparkles, Users } from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
 
 const PILLARS = [
   {
     icon: Sparkles,
-    title: "Built around better creator-brand relationships",
-    body: "HRIX is designed as a structured way for creators and brands to find each other, not a numbers game — no follower thresholds, no bidding wars.",
+    title: "Built for real collaborations",
+    body: "HRIX gives creators and brands a structured directory to connect directly, without follower thresholds or bidding wars.",
   },
   {
     icon: Users,
-    title: "Profile-first, not popularity-first",
-    body: "Every creator gets a professional profile and, if they choose, a personal audit and growth roadmap — regardless of current audience size.",
+    title: "Profile-first discovery",
+    body: "Every creator sets up a clear profile with their category, city, and work samples, regardless of current audience size.",
   },
   {
     icon: ShieldCheck,
     title: "No fabricated numbers",
-    body: "We won't show you inflated creator counts or engagement stats. What you see on HRIX reflects the platform as it actually is today.",
+    body: "We do not show inflated creator counts or made-up engagement stats. What you see on HRIX reflects the platform as it actually is today.",
   },
 ];
 
 export function TrustMetrics() {
   return (
-    <section aria-labelledby="metrics-heading" className="border-t border-line/70">
+    <section aria-labelledby="metrics-heading" className="border-t border-line">
       <div className="container-page py-16 md:py-20">
         <h2 id="metrics-heading" className="text-headline max-w-xl">
-          Built for creators and brands, not vanity metrics
+          Honest numbers from day one
         </h2>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-3">
           {PILLARS.map((pillar) => (
-            <GlassCard key={pillar.title}>
-              <pillar.icon className="h-6 w-6 text-violet-soft" aria-hidden />
-              <div className="mt-4 font-medium text-ink">{pillar.title}</div>
-              <p className="mt-2 text-sm text-muted">{pillar.body}</p>
-            </GlassCard>
+            <div
+              key={pillar.title}
+              className="rounded-lg border border-line bg-surface p-6"
+            >
+              <pillar.icon className="h-5 w-5 text-violet-soft" aria-hidden />
+              <h3 className="mt-4 font-medium text-ink">{pillar.title}</h3>
+              <p className="mt-2 text-sm text-muted leading-relaxed">{pillar.body}</p>
+            </div>
           ))}
         </div>
       </div>

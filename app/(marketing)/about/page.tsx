@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ShieldCheck, Target, Users, Zap } from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Badge } from "@/components/ui/Badge";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/seo/site";
+import { isSet, siteConfig } from "@/src/config/site";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "About HRIX | Digital Agency & Creator Growth Network",
-  },
+  title: "About",
   description:
-    "Learn about HRIX — bridging the gap between brands, creators, and modern digital growth through structured collaborations, marketing systems, and transparent technology.",
+    "Why we started HRIX, how we work with Indian creators and local businesses, and what we are building.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About HRIX | Digital Agency & Creator Growth Network",
+    title: "About | HRIX",
     description:
-      "Learn about HRIX — bridging the gap between brands, creators, and modern digital growth through structured collaborations, marketing systems, and transparent technology.",
+      "Why we started HRIX, how we work with Indian creators and local businesses, and what we are building.",
     url: `${SITE_URL}/about`,
     siteName: "HRIX",
-      images: [`${SITE_URL}/brand/hrix-logo.png`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 
@@ -34,157 +30,76 @@ export default function AboutPage() {
     { name: "About", path: "/about" },
   ]);
 
+  const hasFounderName = isSet(siteConfig.founder.name);
+  const hasFounderPhoto = isSet(siteConfig.founder.photo);
+  const locationText = [siteConfig.business.city, siteConfig.business.state]
+    .filter(isSet)
+    .join(", ");
+
   return (
     <>
       <JsonLd data={[orgSchema, breadcrumbSchema]} />
 
       <div className="container-page py-16 md:py-24">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <Badge tone="violet" className="mb-4">
-            Our Purpose & Vision
-          </Badge>
-          <h1 className="text-display">Building Structured Growth for Creators & Brands</h1>
-          <p className="mt-6 text-lg text-muted md:text-xl leading-relaxed">
-            HRIX exists to bring structure, transparency, and high execution standards to digital
-            growth. We connect creators building genuine influence with brands seeking verified,
-            impactful marketing and technological solutions.
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-display">Why I started HRIX</h1>
+          <p className="mt-6 text-lg text-muted leading-relaxed">
+            I built HRIX because working with creators in India still feels harder than it needs to be. Local businesses want honest, reliable creators in their own city, and smaller creators want a clean place to present their work without chasing random DMs.
           </p>
-        </div>
 
-        {/* Mission & Philosophy */}
-        <section aria-labelledby="philosophy-heading" className="mt-16 border-t border-line/70 pt-16">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <h2 id="philosophy-heading" className="text-headline">
-                The Problem with Traditional Marketing Networks
-              </h2>
-              <p className="mt-4 text-muted leading-relaxed">
-                Influencer and digital marketing in India has long been hampered by inflated vanity
-                metrics, opaque pricing, delayed payment cycles, and fragmented workflows. Brands
-                frequently spend money on unverified audiences, while dedicated creators struggle to
-                receive clear briefs and timely compensations.
-              </p>
-              <p className="mt-4 text-muted leading-relaxed">
-                HRIX was built from the ground up to solve these structural frictions. We unify
-                creator discovery, campaign management, performance advertising, custom web development,
-                and business automation into one disciplined ecosystem.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-headline">Our Operating Principles</h2>
-              <div className="mt-6 space-y-4">
-                <GlassCard className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet/10 text-violet shrink-0">
-                    <ShieldCheck className="h-5 w-5" aria-hidden />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-ink">Zero Fabricated Numbers</h3>
-                    <p className="mt-1 text-xs text-muted leading-relaxed">
-                      We do not display simulated follower counts or manipulated ratings. What
-                      brands and creators see on HRIX is grounded in verified, real data.
-                    </p>
-                  </div>
-                </GlassCard>
-
-                <GlassCard className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue/10 text-blue shrink-0">
-                    <Target className="h-5 w-5" aria-hidden />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-ink">Search & Conversion Focused</h3>
-                    <p className="mt-1 text-xs text-muted leading-relaxed">
-                      Every website we build, campaign we run, and workflow we automate is engineered
-                      to convert visitors into long-term customer relationships.
-                    </p>
-                  </div>
-                </GlassCard>
-
-                <GlassCard className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet/10 text-violet shrink-0">
-                    <Zap className="h-5 w-5" aria-hidden />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-ink">Modern Engineering & Automation</h3>
-                    <p className="mt-1 text-xs text-muted leading-relaxed">
-                      We leverage modern cloud technology—Next.js, TypeScript, and serverless
-                      backends—to eliminate manual paperwork and speed up business execution.
-                    </p>
-                  </div>
-                </GlassCard>
+          {(hasFounderName || hasFounderPhoto) && (
+            <div className="mt-10 flex flex-col gap-5 rounded-lg border border-line bg-surface p-6 sm:flex-row sm:items-center">
+              {hasFounderPhoto && (
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-line">
+                  <Image
+                    src={siteConfig.founder.photo}
+                    alt={hasFounderName ? `${siteConfig.founder.name}, ${siteConfig.founder.role}` : "HRIX Founder"}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div>
+                {hasFounderName && (
+                  <p className="font-display text-xl font-semibold text-ink">
+                    {siteConfig.founder.name}
+                  </p>
+                )}
+                <p className="text-sm text-muted">{siteConfig.founder.role}</p>
+                {isSet(locationText) && (
+                  <p className="mt-1 text-xs text-faint">Based in {locationText}, India</p>
+                )}
               </div>
             </div>
-          </div>
-        </section>
+          )}
 
-        {/* What We Do */}
-        <section aria-labelledby="capabilities-heading" className="mt-20 border-t border-line/70 pt-16">
-          <div className="max-w-2xl">
-            <h2 id="capabilities-heading" className="text-headline">
-              What We Do
-            </h2>
-            <p className="mt-3 text-muted">
-              We operate across two interconnected models: an invite-and-membership platform for
-              verified creators, and an end-to-end digital agency for scaling brands.
+          <div className="mt-12 space-y-6 border-t border-line pt-10 text-muted leading-relaxed">
+            <h2 className="text-headline text-ink">What we are building</h2>
+            <p>
+              Most influencer platforms focus on celebrity accounts or inflated follower numbers. That leaves out the everyday creators who actually know their local audience, and it leaves out clinics, restaurants, retail shops, and growing Indian brands that need practical content.
+            </p>
+            <p>
+              On HRIX, creators set up a straightforward profile with their category, city, portfolio links, and starting rates. Businesses request brand access, go through a manual check, and then browse creators directly.
+            </p>
+            <p>
+              Alongside the platform, we also take on hands-on digital work for businesses—things like reels, websites, local SEO, and simple enquiry automation—because many businesses need both creators and the basic digital setup to convert enquiries.
+            </p>
+
+            <h2 className="pt-4 text-headline text-ink">No inflated claims</h2>
+            <p>
+              We do not publish made-up creator counts, fake testimonials, or promised campaign returns. HRIX is being built step by step, and everything on the site reflects what exists today.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <GlassCard>
-              <h3 className="text-lg font-semibold text-ink">Creator Growth Network</h3>
-              <p className="mt-2 text-sm text-muted">
-                Structured profiles, portfolio hosting, rate card organization, and curated brand
-                opportunity access starting at ₹99/month.
-              </p>
-              <div className="mt-4">
-                <Link href="/pricing" className="text-xs font-medium text-violet-soft hover:underline">
-                  View creator plans &rarr;
-                </Link>
-              </div>
-            </GlassCard>
-
-            <GlassCard>
-              <h3 className="text-lg font-semibold text-ink">Brand Campaign Delivery</h3>
-              <p className="mt-2 text-sm text-muted">
-                End-to-end influencer marketing campaigns, creator vetting, deliverable verification,
-                and performance measurement.
-              </p>
-              <div className="mt-4">
-                <Link href="/services/influencer-marketing" className="text-xs font-medium text-violet-soft hover:underline">
-                  Influencer solutions &rarr;
-                </Link>
-              </div>
-            </GlassCard>
-
-            <GlassCard>
-              <h3 className="text-lg font-semibold text-ink">Digital Marketing & Systems</h3>
-              <p className="mt-2 text-sm text-muted">
-                Next.js web development, branding and visual identity systems, paid search/social ads,
-                and custom operational automation.
-              </p>
-              <div className="mt-4">
-                <Link href="/services" className="text-xs font-medium text-violet-soft hover:underline">
-                  Explore all services &rarr;
-                </Link>
-              </div>
-            </GlassCard>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <div className="mt-20 rounded-2xl border border-line bg-surface-raised p-8 text-center md:p-12">
-          <h2 className="text-headline">Connect with HRIX Today</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted">
-            Whether you are a creator preparing for professional brand collaborations or a business
-            scaling customer acquisition, we are here to support your journey.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/contact" size="lg">
-              Contact Team
+          <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-10">
+            <Button href="/register?role=creator" size="lg">
+              Join as a Creator
             </Button>
-            <Button href="/register" variant="secondary" size="lg">
-              Join HRIX
+            <Button href="/request-brand-access" variant="secondary" size="lg">
+              Request brand access
+            </Button>
+            <Button href="/contact" variant="ghost" size="lg">
+              Contact us
             </Button>
           </div>
         </div>

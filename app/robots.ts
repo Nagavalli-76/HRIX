@@ -13,6 +13,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/admin",
           "/admin/",
+          "/dashboard",
+          "/dashboard/",
+          "/brand-system",
+          "/brand-system/",
           "/creator/dashboard",
           "/creator/dashboard/",
           "/creator/onboarding",

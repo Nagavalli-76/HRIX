@@ -10,17 +10,17 @@ import type { Category, City } from "@/types";
 import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
-  title: "Discover Creators · HRIX",
-  description: "Explore verified creator profiles and find the right partners for your brand campaigns.",
+  title: "Discover Creators",
+  description: "Browse creator profiles by category, city and platform on HRIX.",
   alternates: {
     canonical: "/creators",
   },
   openGraph: {
-    title: "Discover Creators · HRIX",
-    description: "Explore verified creator profiles and find the right partners for your brand campaigns.",
+    title: "Discover Creators | HRIX",
+    description: "Browse creator profiles by category, city and platform on HRIX.",
     url: `${SITE_URL}/creators`,
     siteName: "HRIX",
-      images: [`${SITE_URL}/brand/hrix-logo.png`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 

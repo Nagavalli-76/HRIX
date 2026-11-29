@@ -4,12 +4,11 @@ import "./globals.css";
 import { AmbientBackground } from "@/components/marketing/AmbientBackground";
 import { HrixCursor } from "@/components/ui/HrixCursor";
 import { SITE_URL } from "@/lib/seo/site";
+import { siteConfig } from "@/src/config/site";
 
-const SITE_DESCRIPTION =
-  "HRIX helps businesses build their brand, reach their audience and grow through digital marketing, websites, lead generation, creator collaborations and business automation.";
+const SITE_DESCRIPTION = siteConfig.description;
 
-// Display: Bricolage Grotesque, with its width axis so headlines can run
-// condensed and heavy. Body: Instrument Sans, quiet and highly legible.
+// Display: Bricolage Grotesque. Body: Instrument Sans. Max 2 font families.
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
@@ -26,7 +25,7 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HRIX | Digital Growth & Technology Solutions",
+    default: "HRIX | Creator & Brand Collaboration Platform",
     template: "%s | HRIX",
   },
   description: SITE_DESCRIPTION,
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "HRIX | Digital Growth & Technology Solutions",
+    title: "HRIX | Creator & Brand Collaboration Platform",
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "HRIX",
@@ -42,18 +41,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE_URL}/brand/hrix-logo.png`,
+        url: `${SITE_URL}/og.png`,
         width: 1200,
         height: 630,
-        alt: "HRIX — Digital Growth & Technology Solutions",
+        alt: "HRIX — Creator & Brand Collaboration Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HRIX | Digital Growth & Technology Solutions",
+    title: "HRIX | Creator & Brand Collaboration Platform",
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/brand/hrix-logo.png`],
+    images: [`${SITE_URL}/og.png`],
   },
   robots: {
     index: true,
@@ -69,21 +68,29 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+  ],
+  colorScheme: "light dark",
 };
+
+const themeScript = `(function(){try{var t=localStorage.getItem('hrix-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <AmbientBackground />
         <HrixCursor />
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[200] -translate-y-24 rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[200] -translate-y-24 rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas shadow-md transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-violet"
         >
           Skip to content
         </a>

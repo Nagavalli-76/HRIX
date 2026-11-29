@@ -1,20 +1,39 @@
 import { SITE_URL } from "@/lib/seo/site";
+import { siteConfig, isSet } from "@/src/config/site";
 
 export function getOrganizationSchema() {
+  const sameAs = [
+    siteConfig.socials.instagram,
+    siteConfig.socials.facebook,
+    siteConfig.socials.linkedin,
+    siteConfig.socials.twitter,
+    siteConfig.socials.youtube,
+  ].filter(isSet);
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "HRIX",
+    name: isSet(siteConfig.business.legalName)
+      ? siteConfig.business.legalName
+      : siteConfig.name,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/hrix-logo.png`,
-    sameAs: [
-      "https://www.instagram.com/HRIX_INSTAGRAM_HANDLE_TODO/",
-      "https://www.facebook.com/HRIX_FACEBOOK_HANDLE_TODO/",
-      "https://www.linkedin.com/company/HRIX_LINKEDIN_HANDLE_TODO/",
-    ],
-    email: "hrixofficial@gmail.com",
-    description:
-      "HRIX is a digital growth and technology solutions company.",
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    email: isSet(siteConfig.contact.supportEmail)
+      ? siteConfig.contact.supportEmail
+      : siteConfig.contact.email,
+    ...(isSet(siteConfig.contact.phone) ? { telephone: siteConfig.contact.phone } : {}),
+    ...(isSet(siteConfig.business.city) || isSet(siteConfig.business.state)
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            ...(isSet(siteConfig.business.city) ? { addressLocality: siteConfig.business.city } : {}),
+            ...(isSet(siteConfig.business.state) ? { addressRegion: siteConfig.business.state } : {}),
+            addressCountry: "IN",
+          },
+        }
+      : {}),
+    description: siteConfig.description,
   };
 }
 
@@ -22,10 +41,9 @@ export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "HRIX",
+    name: siteConfig.name,
     url: SITE_URL,
-    description:
-      "HRIX helps businesses build their brand, reach their audience and grow through digital marketing, websites, lead generation, creator collaborations and business automation.",
+    description: siteConfig.description,
   };
 }
 

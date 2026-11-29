@@ -39,7 +39,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Branding & Brand Identity Systems",
     eyebrow: "Brand Architecture & Visual Design",
     summary:
-      "HRIX develops brand identities and positioning for use across websites, campaigns and creator collaborations.",
+      "Logos, colour palettes, and brand guidelines built for everyday use across websites and packaging. Ideal for new Indian D2C brands, clinics, and local businesses refreshing their look.",
     targetAudience: [
       "Emerging direct-to-consumer (D2C) brands preparing for multi-channel scaling.",
       "High-growth startups seeking a consistent, professional market presence.",
@@ -126,7 +126,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Influencer Marketing & Creator Collaborations",
     eyebrow: "Creator Discovery & Campaign Execution",
     summary:
-      "HRIX connects brands with authentic creators who match their industry, audience demographics, and campaign goals. We streamline discovery, contracts, briefs, and execution.",
+      "Matched regional creators, clear campaign briefs, and end-to-end coordination for reels and posts. Built for consumer brands, cafes, and local retailers looking to reach city audiences.",
     targetAudience: [
       "Brands wanting to launch high-engagement influencer campaigns without manual outreach.",
       "Companies seeking credible third-party advocacy to drive product trials and awareness.",
@@ -206,14 +206,14 @@ export const servicesData: Record<string, ServiceDetail> = {
   },
   "digital-marketing-advertising": {
     slug: "digital-marketing-advertising",
-    name: "Performance Marketing (Meta & Google Ads)",
-    title: "Digital Marketing & Paid Advertising Services | HRIX",
+    name: "Digital Ads (Meta & Google)",
+    title: "Digital Advertising & Meta/Google Ads | HRIX",
     metaDescription:
-      "Drive profitable customer acquisition with performance marketing, search advertising, paid social campaigns, and data-driven ad management.",
-    h1: "Digital Marketing & Paid Advertising",
-    eyebrow: "Performance Media & Paid Acquisition",
+      "Practical Google Search and Meta ad campaigns with clear monthly reporting for Indian businesses.",
+    h1: "Digital Advertising (Meta & Google Ads)",
+    eyebrow: "Paid Search & Social Campaigns",
     summary:
-      "Scale predictable traffic and revenue with structured paid advertising on Google Search, Meta, and relevant performance networks, managed with strict ROAS focus.",
+      "Targeted Google Search and Meta ad campaigns with clear monthly reporting on spend and enquiries. Designed for clinics, coaching centres, and retail stores seeking local customers.",
     targetAudience: [
       "D2C brands seeking scalable customer acquisition channels with predictable CAC.",
       "B2B service companies needing targeted lead generation through Search and LinkedIn.",
@@ -300,7 +300,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Social Media Marketing & Brand Visibility",
     eyebrow: "Organic Growth & Content Strategy",
     summary:
-      "Grow an engaged, relevant audience through intentional content calendars, video storytelling, aesthetic consistency, and active community engagement.",
+      "Monthly content calendars, short-form reels, and consistent posting across Instagram and LinkedIn. Suited for restaurants, salons, and growing businesses that want an active page.",
     targetAudience: [
       "Brands wanting to turn stagnant social channels into active community touchpoints.",
       "B2B firms aiming to position founders and executives as industry authorities on LinkedIn.",
@@ -387,7 +387,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Lead Generation & Campaign Management",
     eyebrow: "B2B & High-Value Consumer Pipeline",
     summary:
-      "Transform digital interest into verified inquiries and sales appointments with structured lead funnels, intent targeting, and rapid automated follow-ups.",
+      "Dedicated landing pages and enquiry forms that capture customer details cleanly and send them straight to your team. Made for service providers, real estate teams, and clinics.",
     targetAudience: [
       "B2B companies requiring a steady pipeline of qualified decision-maker inquiries.",
       "High-ticket service providers and agencies needing structured client acquisition.",
@@ -474,7 +474,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Business Systems & Workflow Automation",
     eyebrow: "Operational Efficiency & Modern Tooling",
     summary:
-      "Reduce repetitive manual tasks by connecting business tools through documented automated workflows.",
+      "Simple CRM setups and automated enquiry routing so leads from forms and WhatsApp are never missed. Helpful for small sales teams and multi-location businesses.",
     targetAudience: [
       "Growing companies struggling with disjointed software tools and manual spreadsheets.",
       "Service businesses losing time on repetitive onboarding, invoicing, and reporting.",
@@ -561,7 +561,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     h1: "Website Design & Custom Web Development",
     eyebrow: "Full-Stack Web Engineering & UI/UX",
     summary:
-      "HRIX builds responsive, accessible websites and web applications with clear content, reliable technology and useful customer journeys.",
+      "Fast, mobile-friendly websites built with clear navigation, enquiry forms, and local SEO basics. Built for Indian startups, clinics, and service firms that need a reliable web presence.",
     targetAudience: [
       "Businesses that need a current, professional digital presence.",
       "Businesses replacing sluggish WordPress sites with fast, secure modern web apps.",
@@ -643,7 +643,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "creative-design", name: "Creative Design", title: "Creative Design Services | HRIX",
     metaDescription: "Posters, banners and graphics for brand communication, digital campaigns and property advertisements.",
     h1: "Creative Design for Digital Campaigns", eyebrow: "Visual Communication & Campaign Assets",
-    summary: "HRIX creates posters, banners and digital graphics that support a consistent brand identity and communicate campaign offers clearly.",
+    summary: "Posters, ad banners, and social graphics that communicate your offers clearly. Useful for local shops, events, and seasonal retail promotions.",
     targetAudience: ["Businesses that need campaign and social media artwork.", "Teams building a consistent visual identity across channels."],
     deliverables: [
       { title: "Campaign Graphics", description: "Digital posters, banners and graphics prepared for agreed campaign placements." },
@@ -666,7 +666,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "video-production", name: "Video Production", title: "Video Production Services | HRIX",
     metaDescription: "Short-form video production and editing for social campaigns, product stories and property walkthroughs.",
     h1: "Video Production & Editing", eyebrow: "Short-Form Video & Campaign Content",
-    summary: "HRIX plans and edits short-form videos for digital channels, including reels, product stories and property walkthroughs.",
+    summary: "Reels and product videos for local shops, clinics, and property walkthroughs. Planned, shot, and edited for Instagram, YouTube Shorts, and ads.",
     targetAudience: ["Businesses preparing video content for digital campaigns.", "Property and hospitality teams presenting spaces and services."],
     deliverables: [
       { title: "Video Planning", description: "Content outlines and shot guidance for the agreed video format and audience." },
@@ -689,7 +689,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "seo", name: "SEO", title: "Search Engine Optimization Services | HRIX",
     metaDescription: "Technical and on-page search optimization to improve site structure, content relevance and local visibility.",
     h1: "Search Engine Optimization", eyebrow: "Technical, On-Page & Local Search",
-    summary: "HRIX improves website structure, page content and local search details to help customers find relevant business information.",
+    summary: "Clean site structure, page copy fixes, and Google Business Profile updates so nearby customers find you first. Built for local clinics, stores, and regional service businesses.",
     targetAudience: ["Businesses improving organic search visibility.", "Local companies seeking clearer search listings and location information."],
     deliverables: [
       { title: "Technical Review", description: "Review indexability, page structure, metadata and site navigation." },
@@ -712,7 +712,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "whatsapp-marketing", name: "WhatsApp Marketing", title: "WhatsApp Marketing Services | HRIX",
     metaDescription: "Plan WhatsApp customer communications for enquiry handling, updates and opted-in campaign conversations.",
     h1: "WhatsApp Marketing & Customer Communication", eyebrow: "Customer Enquiries & Follow-Up",
-    summary: "HRIX helps businesses organize WhatsApp customer communication for enquiries, service updates and follow-up workflows.",
+    summary: "Structured WhatsApp enquiry flows, catalogues, and opted-in customer updates. Designed for retail stores, clinics, and service teams handling daily customer messages.",
     targetAudience: ["Businesses handling customer enquiries through WhatsApp.", "Teams that need a consistent process for customer updates and follow-up."],
     deliverables: [
       { title: "Communication Planning", description: "Define message types, customer journeys and response responsibilities." },
@@ -735,7 +735,7 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "analytics-reporting", name: "Analytics & Reporting", title: "Analytics & Reporting Services | HRIX",
     metaDescription: "Campaign and website reporting to support lead tracking, performance review and marketing decisions.",
     h1: "Analytics & Reporting", eyebrow: "Campaign Measurement & Business Insights",
-    summary: "HRIX organizes campaign and website performance data into clear reports for reviewing leads, engagement and marketing activity.",
+    summary: "Plain-English monthly reports showing website traffic, ad spend, and enquiry counts in one view. Built for founders and managers who want clear numbers without spreadsheets.",
     targetAudience: ["Teams that need a regular view of campaign activity and outcomes.", "Businesses connecting marketing activity with customer enquiries."],
     deliverables: [
       { title: "Measurement Plan", description: "Define relevant campaign events, lead sources and reporting requirements." },

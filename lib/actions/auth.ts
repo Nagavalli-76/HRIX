@@ -151,6 +151,7 @@ export async function signUpAction(
   const password = formData.get("password") as string;
   const fullName = (formData.get("name") as string)?.trim();
   const role = (formData.get("role") as string) || "creator";
+  const plan = (formData.get("plan") as string) || "entry";
 
   if (!email || !password || !fullName) {
     return { error: "All fields are required to register." };
@@ -172,16 +173,22 @@ export async function signUpAction(
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
+  const nextPath =
+    role === "brand"
+      ? "/brand/onboarding"
+      : `/creator/onboarding?plan=${encodeURIComponent(plan)}`;
+
   let data, error;
   try {
     const res = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${siteUrl}/auth/callback?next=/${role === "brand" ? "brand" : "creator"}/onboarding`,
+        emailRedirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(nextPath)}`,
         data: {
           full_name: fullName,
           role: role === "brand" ? "brand" : "creator",
+          selected_plan: plan,
         },
       },
     });
@@ -216,7 +223,7 @@ export async function signUpAction(
   if (role === "brand") {
     redirect("/brand/onboarding");
   } else {
-    redirect("/creator/onboarding");
+    redirect(nextPath);
   }
 }
 

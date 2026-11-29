@@ -14,11 +14,9 @@ export interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const TONES: Record<GlassCardTone, string> = {
-  default: "border-line bg-surface/70",
-  raised: "border-line-strong bg-surface-raised/80",
-  // A single hairline of light across the top edge; use on one card per view.
-  accent:
-    "border-line bg-surface/70 before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-violet/70 before:to-transparent",
+  default: "border-line bg-surface",
+  raised: "border-line-strong bg-surface-raised",
+  accent: "border-violet/40 bg-surface",
 };
 
 export function GlassCard({
@@ -33,11 +31,11 @@ export function GlassCard({
   return (
     <Component
       className={cn(
-        "relative rounded-lg border shadow-panel backdrop-blur-md",
+        "relative rounded-lg border shadow-panel",
         TONES[tone],
         padded && "p-5 md:p-6",
         interactive &&
-          "transition-[transform,box-shadow,border-color] duration-300 will-change-transform hover:-translate-y-1 hover:border-violet/40 hover:shadow-glow-violet",
+          "transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-violet/50",
         className,
       )}
       {...props}

@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Mail, Clock, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Mail, Clock, ShieldCheck } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { ContactForm } from "@/components/marketing/ContactForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/seo/site";
+import { isSet, siteConfig } from "@/src/config/site";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "Contact HRIX | Business Inquiries & Creator Partnerships",
-  },
+  title: "Contact",
   description:
-    "Get in touch with HRIX for brand partnerships, creator collaborations, digital marketing campaigns, web development, and business automation inquiries.",
+    "Contact HRIX for creator collaborations, brand onboarding, or business digital services in India.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact HRIX | Business Inquiries & Creator Partnerships",
+    title: "Contact | HRIX",
     description:
-      "Get in touch with HRIX for brand partnerships, creator collaborations, digital marketing campaigns, web development, and business automation inquiries.",
+      "Contact HRIX for creator collaborations, brand onboarding, or business digital services in India.",
     url: `${SITE_URL}/contact`,
     siteName: "HRIX",
-      images: [`${SITE_URL}/brand/hrix-logo.png`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 
@@ -34,176 +32,97 @@ export default function ContactPage() {
     { name: "Contact", path: "/contact" },
   ]);
 
+  const supportEmail = isSet(siteConfig.contact.supportEmail)
+    ? siteConfig.contact.supportEmail
+    : siteConfig.contact.email;
+
   return (
     <>
       <JsonLd data={[orgSchema, breadcrumbSchema]} />
 
       <div className="container-page py-16 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <Badge tone="violet" className="mb-4">
-            Connect With HRIX
-          </Badge>
-          <h1 className="text-display">Let&apos;s Build Something Impactful</h1>
+        <div className="max-w-2xl">
+          <h1 className="text-headline">Contact HRIX</h1>
           <p className="mt-4 text-lg text-muted">
-            Have questions about brand campaigns, creator onboarding, digital marketing,
-            or custom business automation? Reach out directly to our team.
+            Have a question about creator memberships, brand access, or our digital services for local businesses? Send us a message below.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-12">
-          {/* Direct Contact Information */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-12">
           <div className="space-y-6">
-            <GlassCard tone="accent" padded className="space-y-6">
+            <GlassCard padded className="space-y-6">
               <div>
-                <h2 className="text-xl font-semibold text-ink">Direct Inquiries</h2>
+                <h2 className="text-xl font-semibold text-ink">Direct details</h2>
                 <p className="mt-2 text-sm text-muted">
-                  For service proposals, campaign collaborations, and general inquiries,
-                  email us anytime. We review inbound requests daily.
+                  You can reach us through the form or by email. Every message is read by our team.
                 </p>
               </div>
 
-              <div className="flex items-start gap-3 rounded-lg border border-line bg-surface/50 p-4">
-                <Mail className="h-5 w-5 mt-0.5 text-violet shrink-0" aria-hidden />
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-faint">
-                    Official Email
-                  </span>
-                  <a
-                    href="mailto:hrixofficial@gmail.com"
-                    className="block font-medium text-ink hover:text-violet-soft transition-colors"
-                  >
-                    hrixofficial@gmail.com
-                  </a>
+              {isSet(supportEmail) && (
+                <div className="flex items-start gap-3 rounded-lg border border-line bg-canvas-alt p-4">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-violet-soft" aria-hidden />
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-faint">
+                      Support Email
+                    </span>
+                    <a
+                      href={`mailto:${supportEmail}`}
+                      className="block font-medium text-ink transition-colors hover:text-violet-soft"
+                    >
+                      {supportEmail}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="flex items-start gap-3 rounded-lg border border-line bg-surface/50 p-4">
-                <Clock className="h-5 w-5 mt-0.5 text-violet shrink-0" aria-hidden />
+              <div className="flex items-start gap-3 rounded-lg border border-line bg-canvas-alt p-4">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-violet-soft" aria-hidden />
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-faint">
                     Response Window
                   </span>
                   <p className="text-sm text-muted">
-                    Typically within 24 to 48 business hours (Mon – Sat)
+                    Usually within 24 to 48 business hours (Monday to Saturday)
                   </p>
                 </div>
               </div>
 
-              <div className="border-t border-line/60 pt-6">
-                <h3 className="text-sm font-semibold text-ink">Looking for Platform Sign-Up?</h3>
+              <div className="border-t border-line pt-6">
+                <h3 className="text-sm font-semibold text-ink">Looking to join the platform?</h3>
                 <p className="mt-1 text-xs text-muted">
-                  Creators can register to build profiles and discover campaigns directly.
-                  Brands can sign up to review creators and manage collaborations.
+                  Creators can register directly. Brands are onboarded manually after a quick review.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button href="/register?role=creator" size="sm">
-                    Creator Registration
+                    Join as Creator
                   </Button>
-                  <Button href="/register?role=brand" variant="secondary" size="sm">
-                    Brand Registration
+                  <Button href="/request-brand-access" variant="secondary" size="sm">
+                    Request brand access
                   </Button>
                 </div>
               </div>
             </GlassCard>
 
             <GlassCard className="p-6">
-              <div className="flex items-center gap-2 text-violet">
+              <div className="flex items-center gap-2 text-violet-soft">
                 <ShieldCheck className="h-5 w-5" aria-hidden />
-                <h3 className="text-sm font-semibold text-ink">Verified Network Guarantee</h3>
+                <h3 className="text-sm font-semibold text-ink">Profile Review</h3>
               </div>
-              <p className="mt-2 text-xs text-muted leading-relaxed">
-                HRIX verifies creator accounts and brand profiles to maintain quality and protect
-                collaboration standards across India and global markets.
+              <p className="mt-2 text-xs leading-relaxed text-muted">
+                We review every creator and brand profile before it goes live.
               </p>
             </GlassCard>
           </div>
 
-          {/* Quick Contact Form */}
           <GlassCard padded className="space-y-6">
             <div>
-              <h2 className="text-xl font-semibold text-ink">Send a Message</h2>
+              <h2 className="text-xl font-semibold text-ink">Send a message</h2>
               <p className="mt-1 text-sm text-muted">
-                Fill in your details and a brief message. We will connect with you promptly.
+                Fill in your details below and we will reply to your email.
               </p>
             </div>
 
-            <form
-              action="mailto:hrixofficial@gmail.com"
-              method="get"
-              encType="text/plain"
-              className="space-y-4"
-            >
-              <div>
-                <label htmlFor="name" className="block text-xs font-medium text-ink">
-                  Your Full Name
-                </label>
-                <input
-                  id="name"
-                  name="subject"
-                  type="text"
-                  required
-                  placeholder="e.g. Rahul Sharma"
-                  className="mt-1.5 w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:border-violet focus:outline-none focus:ring-1 focus:ring-violet"
-                />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="email" className="block text-xs font-medium text-ink">
-                    Email Address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:border-violet focus:outline-none focus:ring-1 focus:ring-violet"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="service" className="block text-xs font-medium text-ink">
-                    Primary Interest
-                  </label>
-                  <select
-                    id="service"
-                    defaultValue="General Inquiry"
-                    className="mt-1.5 w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-violet focus:outline-none focus:ring-1 focus:ring-violet"
-                  >
-                    <option value="General Inquiry">General Inquiry</option>
-                    <option value="Branding & Identity">Branding & Identity</option>
-                    <option value="Influencer Marketing">Influencer Marketing</option>
-                    <option value="Digital Marketing & Ads">Digital Marketing & Ads</option>
-                    <option value="Social Media Visibility">Social Media Visibility</option>
-                    <option value="Lead Generation">Lead Generation</option>
-                    <option value="Business Systems Automation">Business Automation</option>
-                    <option value="Website Design & Development">Website Development</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="body" className="block text-xs font-medium text-ink">
-                  How can we help you?
-                </label>
-                <textarea
-                  id="body"
-                  name="body"
-                  rows={5}
-                  required
-                  placeholder="Briefly describe your business, timeline, and goals..."
-                  className="mt-1.5 w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:border-violet focus:outline-none focus:ring-1 focus:ring-violet"
-                />
-              </div>
-
-              <Button type="submit" size="lg" className="w-full">
-                Send Message via Email
-              </Button>
-
-              <p className="text-center text-xs text-faint">
-                By submitting, your default email client will draft a direct email to{" "}
-                <span className="text-muted">hrixofficial@gmail.com</span>.
-              </p>
-            </form>
+            <ContactForm />
           </GlassCard>
         </div>
       </div>

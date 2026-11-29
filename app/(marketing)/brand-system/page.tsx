@@ -21,19 +21,23 @@ import { colors } from "@/lib/design/tokens";
 import { ColorSwatchCard, AssetDownloadCard } from "@/components/brand/BrandSystemClient";
 
 export const metadata: Metadata = {
-  title: "Brand System & Visual Guidelines · HRIX",
+  title: "Brand System & Visual Guidelines",
   description:
-    "Official HRIX brand guidelines, design tokens, logo usage, color palette, and typography system.",
+    "Official HRIX brand guidelines, logo usage, color palette, and typography system.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: "/brand-system",
   },
   openGraph: {
-    title: "Brand System & Visual Guidelines · HRIX",
+    title: "Brand System & Visual Guidelines | HRIX",
     description:
-      "Official HRIX brand guidelines, design tokens, logo usage, color palette, and typography system.",
+      "Official HRIX brand guidelines, logo usage, color palette, and typography system.",
     url: `${SITE_URL}/brand-system`,
     siteName: "HRIX",
-      images: [`${SITE_URL}/brand/hrix-logo.png`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 
@@ -263,19 +267,19 @@ export default function BrandSystemPage() {
               <div className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-raised text-violet-soft">
                 <Layers className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-ink">Quiet Precision</h3>
+              <h3 className="mt-4 font-display text-lg font-semibold text-ink">Clean Contrast</h3>
               <p className="mt-2 text-sm text-muted">
-                A dark #050505 canvas provides low visual fatigue and allows creator media and portfolio assets to remain the hero. Chrome is kept minimal with clean 1px hairline dividers.
+                Warm off-white and dark surfaces keep visual fatigue low and let creator media and portfolio work stand out with simple 1px borders.
               </p>
             </GlassCard>
 
             <GlassCard tone="accent" interactive>
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-raised text-blue-soft">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-raised text-violet-soft">
                 <Sparkles className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-ink">Electric Clarity</h3>
+              <h3 className="mt-4 font-display text-lg font-semibold text-ink">Focused Accent</h3>
               <p className="mt-2 text-sm text-muted">
-                High-chroma violet (#8B5CF6) and neon blue (#4F7CFF) accents guide attention toward actions, interactive network nodes, and match scores without visual clutter.
+                A single violet accent (#8B5CF6) guides attention toward primary actions and focus states without visual clutter.
               </p>
             </GlassCard>
 
@@ -343,7 +347,7 @@ export default function BrandSystemPage() {
           <div className="mt-12">
             <h3 className="font-display text-lg font-semibold text-ink">Variant Sizing Rules</h3>
             <p className="mt-1 text-sm text-muted">
-              Use standard component variants defined in <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-ink font-mono">HrixLogo.tsx</code> to maintain visual proportion across devices.
+              Use the standard logo sizes below to keep proportions consistent across devices.
             </p>
 
             <div className="mt-6 overflow-hidden rounded-lg border border-line bg-surface/60">
@@ -424,7 +428,7 @@ export default function BrandSystemPage() {
               <h2 className="text-headline">Color System &amp; Tokens</h2>
             </div>
             <p className="max-w-md text-sm text-muted">
-              Click any swatch below to copy its HEX color value directly to your clipboard. All tokens are exported from <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-ink font-mono">tokens.ts</code>.
+              Click any swatch below to copy its HEX color value directly to your clipboard.
             </p>
           </div>
 

@@ -4,18 +4,48 @@
 
 @layer base {
   :root {
+    color-scheme: light;
+    --color-canvas: 250 249 246;
+    --color-canvas-alt: 243 241 236;
+    --color-surface: 255 255 255;
+    --color-surface-raised: 249 248 245;
+    --color-line: 226 224 218;
+    --color-line-strong: 199 196 189;
+    --color-ink: 24 24 27;
+    --color-muted: 82 82 91;
+    --color-faint: 107 107 118;
+    --color-violet: 139 92 246;
+    --color-violet-soft: 109 40 217;
+    --shadow-panel: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow-overlay: 0 12px 32px -8px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark {
     color-scheme: dark;
+    --color-canvas: 9 9 11;
+    --color-canvas-alt: 15 15 18;
+    --color-surface: 20 20 25;
+    --color-surface-raised: 28 28 35;
+    --color-line: 39 39 48;
+    --color-line-strong: 58 58 72;
+    --color-ink: 244 244 247;
+    --color-muted: 161 161 178;
+    --color-faint: 132 132 148;
+    --color-violet: 139 92 246;
+    --color-violet-soft: 187 164 255;
+    --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-overlay: 0 20px 48px -12px rgba(0, 0, 0, 0.8);
   }
 
   html {
-    background: theme("colors.canvas.DEFAULT");
+    background: rgb(var(--color-canvas));
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: theme("height.nav");
   }
 
   body {
-    background: theme("colors.canvas.DEFAULT");
-    color: theme("colors.ink");
+    background: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
     font-family: var(--font-body), system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
