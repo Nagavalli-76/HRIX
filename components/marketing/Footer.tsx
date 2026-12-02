@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HrixLogo } from "@/components/brand/HrixLogo";
-import { accountNav, companyNav, primaryNav, type NavItem } from "@/lib/navigation";
+import { companyNav, primaryNav, type NavItem } from "@/lib/navigation";
 
 function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
   return (
@@ -25,7 +25,7 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
 export function Footer() {
   return (
     <footer className="border-t border-line/70 bg-canvas-alt">
-      <div className="container-page grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-xs">
           <HrixLogo variant="footer" href="/" />
           <p className="mt-5 text-sm text-muted">
@@ -35,7 +35,6 @@ export function Footer() {
         </div>
         <FooterColumn title="Platform" items={primaryNav} />
         <FooterColumn title="Company" items={companyNav} />
-        <FooterColumn title="Account" items={accountNav} />
       </div>
       <div className="border-t border-line/70">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">

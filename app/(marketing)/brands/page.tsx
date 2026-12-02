@@ -19,7 +19,7 @@ export default async function BrandsPage() {
             from one dashboard.
           </p>
         </div>
-        <Button href="/register?role=brand">Launch a campaign</Button>
+        <Button href="/brand-inquiry">Launch a campaign</Button>
       </div>
 
       {brands.length === 0 ? (

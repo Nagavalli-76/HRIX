@@ -24,7 +24,7 @@ export default function HomePage() {
           { title: "Earnings tracking", description: "Follow payments and campaign history as they happen." },
         ]}
         ctaLabel="Join as Creator"
-        ctaHref="/register?role=creator"
+        ctaHref="/join-creator"
         preview={<CreatorProfilePreview />}
       />
 

@@ -44,7 +44,7 @@ export function PricingTiers() {
           </ul>
 
           <Button
-            href={plan.ctaHref}
+            href="/join-creator"
             size="md"
             variant="secondary"
             className={cn(
@@ -53,7 +53,7 @@ export function PricingTiers() {
               plan.badge && "border-violet/40 hover:border-violet shadow-sm"
             )}
           >
-            {plan.ctaLabel}
+            Join as Creator
           </Button>
         </GlassCard>
       ))}

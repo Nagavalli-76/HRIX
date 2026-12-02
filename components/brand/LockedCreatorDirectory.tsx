@@ -53,11 +53,8 @@ export function LockedCreatorDirectory({
         </GlassCard>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Button href="/register?role=brand" size="lg">
-            Join HRIX as a Brand
-          </Button>
-          <Button href="/login?redirect=/creators" variant="secondary" size="lg">
-            Log in as a Brand
+          <Button href="/brand-inquiry" size="lg">
+            Enquire as a Brand
           </Button>
         </div>
       </div>

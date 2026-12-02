@@ -11,7 +11,18 @@ function redirectToPath(request: NextRequest, path: string) {
 }
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const pathname = request.nextUrl.pathname.replace(/\/$/, "") || "/";
+
+  if (
+    pathname === "/admin/leads" ||
+    pathname.startsWith("/api/leads/") ||
+    pathname === "/api/admin/session" ||
+    pathname === "/api/admin/leads"
+  ) {
+    const requestHeaders = new Headers(request.headers);
+    if (pathname === "/admin/leads") requestHeaders.set("x-hrix-lead-admin", "1");
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
 
   const { supabaseResponse, user, role } = await updateSession(request);
 
@@ -27,7 +38,9 @@ export async function middleware(request: NextRequest) {
 
   const isCreatorRoute = pathname === "/creator" || pathname.startsWith("/creator/");
   const isBrandRoute = pathname === "/brand" || pathname.startsWith("/brand/");
-  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminRoute =
+    (pathname === "/admin" || pathname.startsWith("/admin/")) &&
+    pathname !== "/admin/leads";
   const isAuthRoute =
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||

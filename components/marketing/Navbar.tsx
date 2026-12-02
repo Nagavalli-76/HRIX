@@ -65,11 +65,11 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href="/login" variant="ghost" size="sm">
-            Login
+          <Button href="/brand-inquiry" variant="ghost" size="sm">
+            For Brands
           </Button>
-          <Button href="/register" size="sm">
-            Join HRIX
+          <Button href="/join-creator" size="sm">
+            Join as Creator
           </Button>
         </div>
 
@@ -116,11 +116,11 @@ export function Navbar() {
             </ul>
 
             <div className="flex flex-col gap-3">
-              <Button href="/register" size="lg" className="w-full">
-                Join HRIX
+              <Button href="/brand-inquiry" size="lg" className="w-full">
+                For Brands
               </Button>
-              <Button href="/login" variant="secondary" size="lg" className="w-full">
-                Login
+              <Button href="/join-creator" variant="secondary" size="lg" className="w-full">
+                Join as Creator
               </Button>
             </div>
           </nav>

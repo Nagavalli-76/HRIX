@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/how-it-works",
     "/pricing",
     "/about",
-    "/login",
-    "/register",
+    "/join-creator",
+    "/brand-inquiry",
   ].map((path) => ({ url: `${BASE_URL}${path}` }));
 
   const creatorRoutes = creators.map((c) => ({ url: `${BASE_URL}/creators/${c.slug}` }));

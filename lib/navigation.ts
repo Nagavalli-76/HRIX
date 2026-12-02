@@ -16,8 +16,3 @@ export const companyNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Brand system", href: "/brand-system" },
 ];
-
-export const accountNav: NavItem[] = [
-  { label: "Login", href: "/login" },
-  { label: "Join HRIX", href: "/register" },
-];

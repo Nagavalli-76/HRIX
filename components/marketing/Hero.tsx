@@ -47,11 +47,11 @@ export function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/contact" size="lg" className="w-full sm:w-auto">
+              <Button href="/brand-inquiry" size="lg" className="w-full sm:w-auto">
                 Let&apos;s Grow Your Business
               </Button>
               <Button
-                href="/register?role=creator"
+                href="/join-creator"
                 variant="secondary"
                 size="lg"
                 className="w-full sm:w-auto"

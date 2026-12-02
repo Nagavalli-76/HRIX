@@ -14,7 +14,7 @@ export function ClosingCTA() {
           <p className="mt-3 text-muted">
             Your Business. Our Strategy. Shared Growth.
           </p>
-          <Button href="/contact" size="lg" className="mt-10">
+          <Button href="/brand-inquiry" size="lg" className="mt-10">
             Let&apos;s Grow Together with HRIX
           </Button>
         </div>
