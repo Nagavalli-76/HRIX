@@ -24,19 +24,19 @@ const HUB = { x: 300, y: 235 };
 
 // Illustrative placeholders, not real HRIX accounts.
 const CREATORS: NetworkNode[] = [
-  { x: 64, y: 70 },
+  { x: 64, y: 70, label: "Fitness, Kakinada" },
   { x: 132, y: 160 },
-  { x: 56, y: 250 },
+  { x: 56, y: 250, label: "Food, Vijayawada" },
   { x: 126, y: 335 },
-  { x: 70, y: 412 },
+  { x: 70, y: 412, label: "Tech, Bengaluru" },
 ];
 
 const BRANDS: NetworkNode[] = [
-  { x: 536, y: 85 },
+  { x: 536, y: 85, label: "Fashion label" },
   { x: 470, y: 175 },
-  { x: 544, y: 258 },
+  { x: 544, y: 258, label: "Skincare brand" },
   { x: 474, y: 345 },
-  { x: 530, y: 415 },
+  { x: 530, y: 415, label: "Travel platform" },
 ];
 
 function creatorPath(n: NetworkNode) {
@@ -139,18 +139,19 @@ export function HeroNetwork() {
   const animate = !reduceMotion;
 
   return (
-    <figure className="relative mx-auto w-full max-w-[640px]">
+    <figure className="relative mx-auto mt-12 max-h-[360px] w-full max-w-[640px] overflow-visible p-6 lg:mt-0 lg:max-h-none">
       <svg
         viewBox="0 0 600 470"
         role="img"
         aria-labelledby="hero-network-title hero-network-desc"
-        className="h-auto w-full overflow-visible"
+        className="h-auto max-h-64 w-full overflow-visible lg:max-h-[420px]"
       >
         <title id="hero-network-title">
           Creators and brands connected through HRIX
         </title>
         <desc id="hero-network-desc">
-          Illustrative creator and brand nodes connected to the HRIX hub.
+          Illustration of five creators on the left and five brands on the
+          right, all connected to the HRIX hub in the middle.
         </desc>
 
         <defs>
@@ -320,7 +321,7 @@ export function HeroNetwork() {
 
       <figcaption className="mt-2 grid grid-cols-3 items-start gap-3 text-sm">
         <span className="text-left text-muted">Creators</span>
-        <span className="text-center text-faint">Illustrative network</span>
+        <span className="text-center text-faint">Matched and managed on HRIX</span>
         <span className="text-right text-muted">Brands</span>
       </figcaption>
     </figure>

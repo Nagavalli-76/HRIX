@@ -4,24 +4,11 @@ import { getBrandDirectoryAccessStatus } from "@/lib/api/brand-access";
 import { CreatorCard } from "@/components/marketing/CreatorCard";
 import { LockedCreatorDirectory } from "@/components/brand/LockedCreatorDirectory";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { getBreadcrumbSchema } from "@/lib/seo/schema";
 import type { Category, City } from "@/types";
-import { SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
-  title: "Discover Creators",
-  description: "Browse creator profiles by category, city and platform on HRIX.",
-  alternates: {
-    canonical: "/creators",
-  },
-  openGraph: {
-    title: "Discover Creators | HRIX",
-    description: "Browse creator profiles by category, city and platform on HRIX.",
-    url: `${SITE_URL}/creators`,
-    siteName: "HRIX",
-    images: [`${SITE_URL}/og.png`],
-  },
+  title: "Discover Creators · HRIX",
+  description: "Explore verified creator profiles and find the right partners for your brand campaigns.",
 };
 
 export const dynamic = "force-dynamic";

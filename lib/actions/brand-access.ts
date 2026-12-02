@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { isAuthorizedAdminRecord } from "@/lib/api/auth";
 
 export async function subscribeBrandAccess(planId: string = "brand-directory-access") {
   try {
@@ -23,15 +22,8 @@ export async function subscribeBrandAccess(planId: string = "brand-directory-acc
       .eq("id", user.id)
       .maybeSingle();
 
-    const isAuthorizedAdmin = isAuthorizedAdminRecord(profile?.role, user.email);
-    if (profile?.role !== "brand" && !isAuthorizedAdmin) {
+    if (profile?.role !== "brand" && profile?.role !== "admin") {
       return { error: "Brand directory access is exclusively for brand accounts." };
-    }
-
-    if (!isAuthorizedAdmin) {
-      return {
-        error: "Paid brand access requires verified Razorpay payment confirmation.",
-      };
     }
 
     // Check brand verification
@@ -103,7 +95,6 @@ export async function subscribeBrandAccess(planId: string = "brand-directory-acc
 
     revalidatePath("/creators");
     revalidatePath("/brand/dashboard/creators");
-    revalidatePath("/brand/dashboard/shortlisted");
     revalidatePath("/brand/dashboard/payments");
 
     return { success: true };

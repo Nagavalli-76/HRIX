@@ -138,8 +138,7 @@ BEGIN
       AND bp.trust = 'verified-brand'
       AND bp.status = 'active'
       AND us.status = 'active'
-      AND us.renews_on IS NOT NULL
-      AND us.renews_on > timezone('utc'::text, now())
+      AND (us.renews_on IS NULL OR us.renews_on > timezone('utc'::text, now()))
       AND (sp.type = 'brand-access' OR sp.id = 'brand-directory-access')
       AND sp.is_active = true
   );

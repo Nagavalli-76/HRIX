@@ -10,10 +10,10 @@ export function CreatorProfilePreview() {
   return (
     <div className="space-y-5">
       <div className="flex items-center gap-3">
-        <Avatar name="Creator" size="lg" />
+        <Avatar name="Your Name" size="lg" />
         <div>
-          <p className="font-medium text-ink">Your creator profile</p>
-          <p className="text-sm text-faint">Profile preview — not a real account</p>
+          <p className="font-medium text-ink">Your Name</p>
+          <p className="text-sm text-faint">@yourhandle</p>
         </div>
         <Badge tone="neutral" className="ml-auto">
           Example

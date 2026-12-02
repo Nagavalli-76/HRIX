@@ -30,7 +30,7 @@ export default async function AdminBrandsPage() {
               <Badge>{brand.industry}</Badge>
               <TrustBadge state={brand.trust} />
               <ModerationButton targetType="brand" targetId={brand.id} value="verified-brand" label="Approve" />
-              <ModerationButton targetType="brand" targetId={brand.id} value="action-required" label="Request info" variant="ghost" promptReason />
+              <ModerationButton targetType="brand" targetId={brand.id} value="action-required" label="Request info" variant="ghost" />
             </div>
           </GlassCard>
         )))}

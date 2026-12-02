@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { isAuthorizedAdminRecord } from "@/lib/api/auth";
 
 export type BrandAccessDenialReason =
   | "unauthenticated"
@@ -52,7 +51,7 @@ export async function getBrandDirectoryAccessStatus(): Promise<BrandAccessStatus
       .eq("id", user.id)
       .maybeSingle();
 
-    if (isAuthorizedAdminRecord(profile?.role, user.email)) {
+    if (profile?.role === "admin") {
       return { allowed: true, role: "admin" };
     }
 
@@ -111,31 +110,21 @@ export async function getBrandDirectoryAccessStatus(): Promise<BrandAccessStatus
       return { allowed: false, reason: "no_subscription", role: "brand", brand: brandData };
     }
 
-    // Check if subscription has expired or missing expiration timestamp (lifetime access is not permitted)
-    if (!activeBrandSub.renews_on) {
-      return {
-        allowed: false,
-        reason: "subscription_expired",
-        role: "brand",
-        brand: brandData,
-        subscription: {
-          planId: activeBrandSub.plan_id,
-        },
-      };
-    }
-
-    const renewsOnTime = new Date(activeBrandSub.renews_on).getTime();
-    if (renewsOnTime < Date.now()) {
-      return {
-        allowed: false,
-        reason: "subscription_expired",
-        role: "brand",
-        brand: brandData,
-        subscription: {
-          planId: activeBrandSub.plan_id,
-          renewsOn: activeBrandSub.renews_on,
-        },
-      };
+    // Check if subscription has expired
+    if (activeBrandSub.renews_on) {
+      const renewsOnTime = new Date(activeBrandSub.renews_on).getTime();
+      if (renewsOnTime < Date.now()) {
+        return {
+          allowed: false,
+          reason: "subscription_expired",
+          role: "brand",
+          brand: brandData,
+          subscription: {
+            planId: activeBrandSub.plan_id,
+            renewsOn: activeBrandSub.renews_on,
+          },
+        };
+      }
     }
 
     return {

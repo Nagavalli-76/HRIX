@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
-import { getBrandDirectoryAccessStatus } from "@/lib/api/brand-access";
-import { LockedCreatorDirectory } from "@/components/brand/LockedCreatorDirectory";
+import { creators } from "@/data/creators";
 import { CreatorCard } from "@/components/marketing/CreatorCard";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { creators } from "@/data/creators";
 
 export const metadata: Metadata = { title: "Shortlisted" };
 
-export const dynamic = "force-dynamic";
-
-export default async function ShortlistedPage() {
-  const access = await getBrandDirectoryAccessStatus();
-
-  if (!access.allowed) {
-    return <LockedCreatorDirectory status={access} isDashboard={true} />;
-  }
-
+export default function ShortlistedPage() {
   const shortlist = creators.slice(0, 3);
 
   return (

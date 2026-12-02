@@ -36,7 +36,7 @@ export default async function AdminCreatorsPage() {
               <Badge>{creator.category}</Badge>
               <TrustBadge state={creator.trust} />
               <ModerationButton targetType="creator" targetId={creator.id} value="verified-creator" label="Approve" />
-              <ModerationButton targetType="creator" targetId={creator.id} value="action-required" label="Request info" variant="ghost" promptReason />
+              <ModerationButton targetType="creator" targetId={creator.id} value="action-required" label="Request info" variant="ghost" />
             </div>
           </GlassCard>
         )))}

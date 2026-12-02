@@ -2,7 +2,6 @@ import type { Config } from "tailwindcss";
 import { colors, radii, shadows, layout } from "./lib/design/tokens";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -12,27 +11,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          DEFAULT: "rgb(var(--color-canvas) / <alpha-value>)",
-          alt: "rgb(var(--color-canvas-alt) / <alpha-value>)",
-        },
-        surface: {
-          DEFAULT: "rgb(var(--color-surface) / <alpha-value>)",
-          raised: "rgb(var(--color-surface-raised) / <alpha-value>)",
-        },
-        line: {
-          DEFAULT: "rgb(var(--color-line) / <alpha-value>)",
-          strong: "rgb(var(--color-line-strong) / <alpha-value>)",
-        },
-        ink: "rgb(var(--color-ink) / <alpha-value>)",
-        muted: "rgb(var(--color-muted) / <alpha-value>)",
-        faint: "rgb(var(--color-faint) / <alpha-value>)",
-        violet: {
-          DEFAULT: "rgb(var(--color-violet) / <alpha-value>)",
-          soft: "rgb(var(--color-violet-soft) / <alpha-value>)",
-        },
-        blue: { DEFAULT: colors.violet, soft: colors.violetSoft },
-        magenta: { DEFAULT: colors.violet, soft: colors.violetSoft },
+        canvas: { DEFAULT: colors.canvas, alt: colors.canvasAlt },
+        surface: { DEFAULT: colors.surface, raised: colors.surfaceRaised },
+        line: { DEFAULT: colors.line, strong: colors.lineStrong },
+        ink: colors.ink,
+        muted: colors.muted,
+        faint: colors.faint,
+        violet: { DEFAULT: colors.violet, soft: colors.violetSoft },
+        blue: { DEFAULT: colors.blue, soft: colors.blueSoft },
+        magenta: { DEFAULT: colors.magenta, soft: colors.magentaSoft },
         success: colors.success,
         warning: colors.warning,
         danger: colors.danger,
@@ -44,10 +31,10 @@ const config: Config = {
         xl: radii.xl,
       },
       boxShadow: {
-        panel: "var(--shadow-panel)",
-        overlay: "var(--shadow-overlay)",
-        "glow-violet": "var(--shadow-panel)",
-        "glow-blue": "var(--shadow-panel)",
+        panel: shadows.panel,
+        overlay: shadows.overlay,
+        "glow-violet": shadows.glowViolet,
+        "glow-blue": shadows.glowBlue,
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

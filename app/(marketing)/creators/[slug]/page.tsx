@@ -10,7 +10,6 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { LockedCreatorDirectory } from "@/components/brand/LockedCreatorDirectory";
 import { formatDate, formatFollowers } from "@/lib/format";
-import { SITE_URL } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,30 +20,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const creator = await getCreator(slug);
-  const title = creator ? `${creator.name} · Creator Profile` : "Discover Creators";
-  const description = creator
-    ? `View ${creator.name}'s creator profile on HRIX.`
-    : "Discover creator profiles on HRIX.";
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/creators/${slug}`,
-    },
-    openGraph: {
-      title: `${title} | HRIX`,
-      description,
-      url: `${SITE_URL}/creators/${slug}`,
-      siteName: "HRIX",
-      images: [`${SITE_URL}/og.png`],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${title} | HRIX`,
-      description,
-      images: [`${SITE_URL}/og.png`],
-    },
-  };
+  // Do not expose creator name in metadata to unauthorized viewers
+  return { title: creator ? `${creator.name} · Creator Profile` : "Discover Creators · HRIX" };
 }
 
 export default async function CreatorProfilePage({ params }: Props) {
@@ -61,37 +38,6 @@ export default async function CreatorProfilePage({ params }: Props) {
       );
     }
     notFound();
-  }
-
-  // Public visitors / unverified / unpaid accounts see only the public card + photo
-  if (!access.allowed) {
-    return (
-      <div className="container-page py-16 md:py-20">
-        <div className="mx-auto max-w-2xl">
-          <GlassCard padded className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-            <Avatar name={creator.name} size="xl" />
-            <div>
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <h1 className="text-headline">{creator.name}</h1>
-                <TrustBadge state={creator.trust} />
-              </div>
-              <p className="mt-1 text-muted">{creator.username}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-sm text-muted sm:justify-start">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-faint" aria-hidden />
-                  {creator.city}
-                </span>
-                <Badge>{creator.category}</Badge>
-              </div>
-            </div>
-          </GlassCard>
-
-          <div className="mt-8">
-            <LockedCreatorDirectory status={access} />
-          </div>
-        </div>
-      </div>
-    );
   }
 
   return (

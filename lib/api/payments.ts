@@ -1,6 +1,5 @@
 import type { Invoice, Subscription } from "@/types";
 import { createClient } from "@/lib/supabase/server";
-import { isAuthorizedAdminRecord } from "@/lib/api/auth";
 
 export async function getSubscription(): Promise<Subscription> {
   const supabase = await createClient();
@@ -9,47 +8,23 @@ export async function getSubscription(): Promise<Subscription> {
 
   const { data, error } = await supabase
     .from("user_subscriptions")
-    .select("plan_id, status, renews_on, subscription_plans(id, name, price, duration_days, type)")
+    .select("status, renews_on, subscription_plans(name, price)")
     .eq("user_id", userData.user.id)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-
   if (error) throw new Error(`Unable to load subscription: ${error.message}`);
   if (!data) return { status: "none", planName: "HRIX Entry", priceInr: 99 };
 
   const plan = (data as any).subscription_plans;
-  const planName = plan?.name || "HRIX Entry";
-  const durationDays = plan?.duration_days ?? 30;
-  const isAnnual = durationDays >= 365;
-
-  let status = data.status;
-  let isExpired = false;
-
-  // Enforce annual and monthly validity: expired memberships lose active status
-  if (data.renews_on) {
-    const expiresAt = new Date(data.renews_on).getTime();
-    if (expiresAt < Date.now()) {
-      isExpired = true;
-      if (status === "active") {
-        status = "past-due";
-      }
-    }
-  } else if (status === "active") {
-    // If active without an expiration timestamp, flag as requiring renewal (no lifetime access)
-    isExpired = true;
-    status = "past-due";
-  }
-
+  const planName = plan?.name === "Profile Audit" || plan?.name === "Creator Growth"
+    ? plan.name
+    : "HRIX Entry";
   return {
-    status,
-    planId: data.plan_id,
+    status: data.status,
     planName,
     priceInr: Number(plan?.price ?? 99),
     renewsOn: data.renews_on ?? undefined,
-    isExpired,
-    durationDays,
-    billingPeriod: isAnnual ? "/year" : "/month",
   };
 }
 
@@ -83,12 +58,7 @@ export async function listAllInvoicesForAdmin(): Promise<Invoice[]> {
     .select("role")
     .eq("id", userData.user.id)
     .single();
-  if (
-    profileError ||
-    !isAuthorizedAdminRecord(profile?.role, userData.user.email)
-  ) {
-    throw new Error("Admin authorization required");
-  }
+  if (profileError || profile?.role !== "admin") throw new Error("Admin authorization required");
 
   const { data, error } = await supabase
     .from("invoices")

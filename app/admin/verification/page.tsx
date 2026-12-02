@@ -59,7 +59,6 @@ export default async function VerificationPage() {
                   value="action-required"
                   label="Request info"
                   variant="ghost"
-                  promptReason
                 />
               </div>
             </GlassCard>

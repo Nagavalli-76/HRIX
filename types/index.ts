@@ -200,13 +200,9 @@ export type SubscriptionStatus = "active" | "past-due" | "canceled" | "none";
 
 export interface Subscription {
   status: SubscriptionStatus;
-  planId?: string;
   planName: "HRIX Entry" | "Profile Audit" | "Creator Growth" | "Brand Directory Access" | string;
   priceInr: number;
   renewsOn?: string;
-  isExpired?: boolean;
-  durationDays?: number;
-  billingPeriod?: string;
 }
 
 export interface Invoice {

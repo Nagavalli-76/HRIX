@@ -26,12 +26,7 @@ export function PricingTiers() {
             <div className="mb-4 h-[26px]" aria-hidden />
           )}
 
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-label text-muted">{plan.name}</p>
-            <Badge tone={plan.badge ? "violet" : "neutral"} className="text-xs">
-              {plan.validityDuration}
-            </Badge>
-          </div>
+          <p className="text-label text-muted">{plan.name}</p>
           <p className="font-display mt-3 text-4xl font-semibold tracking-tight">
             ₹{plan.price}
             <span className="text-lg font-medium text-muted">{plan.billingPeriod}</span>

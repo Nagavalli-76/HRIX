@@ -66,7 +66,7 @@ export function HrixLogo({
   const image = (
     <Image
       src={LOGO_SRC}
-      alt="HRIX — Digital Growth & Technology Solutions"
+      alt={href ? "" : "HRIX"}
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
       priority={priority}

@@ -1,4 +1,4 @@
-import { Filter, Users } from "lucide-react";
+import { Filter } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { GlassCard } from "@/components/ui/GlassCard";
 
@@ -19,13 +19,10 @@ export function BrandDiscoveryPreview() {
       </div>
 
       <GlassCard tone="raised" className="text-center">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-violet/30 bg-violet/10 text-violet-soft">
-          <Users className="h-5 w-5" aria-hidden />
-        </div>
-        <p className="mt-3 font-medium text-ink">Creator discovery</p>
+        <p className="font-medium text-ink">Creator discovery</p>
         <p className="mx-auto mt-2 max-w-xs text-sm text-muted">
-          Verified brand accounts can filter and browse creator profiles by
-          category, location, platform and audience size.
+          Once your workspace is connected, matching creators will appear
+          here — filtered by the criteria that matter to your campaign.
         </p>
       </GlassCard>
     </div>
