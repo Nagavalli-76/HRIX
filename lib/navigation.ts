@@ -14,5 +14,4 @@ export const primaryNav: NavItem[] = [
 
 export const companyNav: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Brand system", href: "/brand-system" },
 ];

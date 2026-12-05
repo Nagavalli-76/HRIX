@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
   brandLeadSchema,
   creatorLeadSchema,
@@ -12,28 +13,6 @@ import {
 
 type Props = { type: LeadType };
 type FieldErrors = Record<string, string>;
-
-const creatorFields: [keyof CreatorLeadPayload, string][] = [
-  ["fullName", "Full name"],
-  ["whatsappNumber", "WhatsApp number with country code"],
-  ["socialHandle", "Instagram/YouTube handle"],
-  ["niche", "Niche/category"],
-  ["followerRange", "Follower range"],
-  ["location", "Country and city"],
-  ["planInterest", "Plan interest"],
-  ["message", "Short message"],
-];
-
-const brandFields: [keyof BrandLeadPayload, string][] = [
-  ["brandName", "Brand name"],
-  ["contactPerson", "Contact person"],
-  ["whatsappNumber", "WhatsApp number with country code"],
-  ["businessEmail", "Business email"],
-  ["websiteInstagram", "Website/Instagram"],
-  ["monthlyBudget", "Monthly marketing budget"],
-  ["campaignGoal", "Campaign goal"],
-  ["message", "Short message"],
-];
 
 function Field({
   id,
@@ -76,8 +55,8 @@ export function LeadForm({ type }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
   const [submitted, setSubmitted] = useState<Record<string, string> | null>(null);
+  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState("");
   const submitting = useRef(false);
-  const fields = type === "creator" ? creatorFields : brandFields;
   const schema = type === "creator" ? creatorLeadSchema : brandLeadSchema;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -108,45 +87,76 @@ export function LeadForm({ type }: Props) {
     setErrors({});
     setFormError("");
 
+    const submittedData = Object.fromEntries(
+      Object.entries(result.data).map(([key, value]) => [key, String(value ?? "")]),
+    );
+    const whatsappText =
+      type === "brand"
+        ? [
+            "*New Brand Inquiry - HRIX*",
+            `Brand: ${submittedData.brandName}`,
+            `Contact person: ${submittedData.contactPerson}`,
+            `WhatsApp: ${submittedData.whatsappNumber}`,
+            `Email: ${submittedData.businessEmail}`,
+            `Website/Instagram: ${submittedData.websiteInstagram || "-"}`,
+            `Monthly budget: ${submittedData.monthlyBudget}`,
+            `Campaign goal: ${submittedData.campaignGoal}`,
+            `Message: ${submittedData.message || "-"}`,
+          ].join("\n")
+        : [
+            "*New Creator Inquiry - HRIX*",
+            `Name: ${submittedData.fullName}`,
+            `WhatsApp: ${submittedData.whatsappNumber}`,
+            `Instagram/YouTube: ${submittedData.socialHandle}`,
+            `Niche: ${submittedData.niche}`,
+            `Followers: ${submittedData.followerRange}`,
+            `Location: ${submittedData.location}`,
+            `Plan interest: ${submittedData.planInterest || "-"}`,
+            `Message: ${submittedData.message || "-"}`,
+          ].join("\n");
+    const whatsappUrl = buildWhatsAppLink(whatsappText);
+    const saveRequest = fetch(`/api/leads/${type}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...result.data, companyFax: "" }),
+    });
+    if (whatsappUrl) {
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    let saveError = "";
     try {
-      const response = await fetch(`/api/leads/${type}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.data, companyFax: "" }),
-      });
+      const response = await saveRequest;
       const responseBody = (await response.json()) as {
         success?: boolean;
         error?: string;
       };
 
       if (!response.ok || !responseBody.success) {
-        setFormError(responseBody.error || "We couldn’t submit your details. Please try again.");
-        return;
+        saveError = responseBody.error || "We couldn’t save your details right now.";
       }
-
-      setSubmitted(
-        Object.fromEntries(
-          Object.entries(result.data).map(([key, value]) => [key, String(value ?? "")]),
-        ),
-      );
     } catch {
-      setFormError("We couldn’t reach the server. Please check your connection and try again.");
+      saveError = "We couldn’t reach the server to save your details.";
     } finally {
       submitting.current = false;
       setIsSubmitting(false);
     }
-  }
 
-  const whatsappNumber = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const whatsappText = submitted
-    ? [
-        `Hello HRIX, my ${type} inquiry:`,
-        ...fields.map(([key, label]) => `${label}: ${submitted[key] || "-"}`),
-      ].join("\n")
-    : "";
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`
-    : "";
+    if (whatsappUrl) {
+      setWhatsappFallbackUrl(whatsappUrl);
+    }
+
+    if (saveError) {
+      setFormError(
+        whatsappUrl
+          ? `${saveError} You can still continue on WhatsApp.`
+          : `${saveError} Please try again later.`,
+      );
+      return;
+    }
+
+    setSubmitted(submittedData);
+  }
 
   if (submitted) {
     return (
@@ -159,15 +169,20 @@ export function LeadForm({ type }: Props) {
             <span aria-hidden="true" className="text-xl">✓</span>
           </div>
           <h2 className="text-title mt-5">Thank you. Our team will contact you shortly.</h2>
-          {whatsappUrl ? (
+          {whatsappFallbackUrl ? (
             <Button
-              href={whatsappUrl}
+              href={whatsappFallbackUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6"
             >
-              Send on WhatsApp
+              Continue to WhatsApp
             </Button>
+          ) : null}
+          {!whatsappFallbackUrl && !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? (
+            <p className="mt-4 text-sm text-muted">
+              WhatsApp isn’t configured yet. Our team will be in touch shortly.
+            </p>
           ) : null}
         </div>
       </section>
@@ -266,7 +281,7 @@ export function LeadForm({ type }: Props) {
         {type === "creator" ? (
           <>
             {input("fullName", "Full name", { required: true, maxLength: 120, placeholder: "Your full name" })}
-            {input("whatsappNumber", "WhatsApp number with country code", { required: true, type: "tel", maxLength: 16, placeholder: "+14155552671" })}
+            {input("whatsappNumber", "WhatsApp number with country code", { required: true, type: "tel", maxLength: 16 })}
             {input("socialHandle", "Instagram/YouTube handle", { required: true, maxLength: 200, placeholder: "@yourhandle or channel URL" })}
             {input("niche", "Niche/category", { required: true, maxLength: 100, placeholder: "e.g. travel, technology, food" })}
             {select("followerRange", "Follower range", ["Under 1,000", "1,000–10,000", "10,001–50,000", "50,001–100,000", "100,001–500,000", "500,000+"])}
@@ -278,7 +293,7 @@ export function LeadForm({ type }: Props) {
           <>
             {input("brandName", "Brand name", { required: true, maxLength: 160, placeholder: "Your brand or business" })}
             {input("contactPerson", "Contact person", { required: true, maxLength: 120, placeholder: "Full name" })}
-            {input("whatsappNumber", "WhatsApp number with country code", { required: true, type: "tel", maxLength: 16, placeholder: "+14155552671" })}
+            {input("whatsappNumber", "WhatsApp number with country code", { required: true, type: "tel", maxLength: 16 })}
             {input("businessEmail", "Business email", { required: true, type: "email", maxLength: 254, placeholder: "you@company.com" })}
             {input("websiteInstagram", "Website/Instagram", { maxLength: 200, placeholder: "https:// or @handle (optional)" })}
             {select("monthlyBudget", "Monthly marketing budget", ["Under $1,000", "$1,000–$5,000", "$5,001–$10,000", "$10,001–$25,000", "$25,000+"])}
@@ -294,6 +309,16 @@ export function LeadForm({ type }: Props) {
         <p role="alert" className="mt-5 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
           {formError}
         </p>
+      ) : null}
+      {whatsappFallbackUrl ? (
+        <Button
+          href={whatsappFallbackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5"
+        >
+          Continue to WhatsApp
+        </Button>
       ) : null}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">

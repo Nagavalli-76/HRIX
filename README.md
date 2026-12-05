@@ -33,7 +33,7 @@ Set these in `.env.local` for local work and in Vercel Project Settings → Envi
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase URL used by the existing Supabase client |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key used by the existing browser/server client |
 | `ADMIN_PASSWORD` | Password for the separate `/admin/leads` inbox |
-| `NEXT_PUBLIC_CLIENT_WHATSAPP_NUMBER` | Client-facing number used to open a prefilled `wa.me` link; include country code |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Client-facing number used to open a prefilled `wa.me` link; digits only, including country code |
 | `WHATSAPP_TOKEN` | WhatsApp Cloud API access token; leave empty until supplied by the client |
 | `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp Business phone number ID; leave empty until supplied by the client |
 | `WHATSAPP_ADMIN_NUMBER` | Recipient number for automated lead templates, in international digits; leave empty until supplied by the client |
@@ -88,7 +88,7 @@ curl.exe --% -X POST http://localhost:3000/api/leads/brand -H "Content-Type: app
 
 - Submit a creator inquiry and a brand inquiry; confirm each appears in Supabase `public.leads` with the correct `type` and `payload`.
 - With the WhatsApp API variables empty, confirm both rows have `whatsapp_status = 'not_configured'` and no `whatsapp_error`.
-- Set `NEXT_PUBLIC_CLIENT_WHATSAPP_NUMBER`; verify the success screen's “Send on WhatsApp” opens a chat with the submitted details prefilled. Confirm the button is hidden when the variable is empty.
+- Set `NEXT_PUBLIC_WHATSAPP_NUMBER`; verify each form opens a chat with the submitted details prefilled. Confirm the link is unavailable when the variable is empty.
 - Open `/admin/leads`, verify a wrong password is rejected and the correct password opens the inbox; confirm search, filters, details, copy phone, chat link and sign out.
 - Check creator and brand forms and the admin inbox at a narrow/mobile viewport.
 - Run `npm run lint`, `npm run typecheck`, and `npm run build`.

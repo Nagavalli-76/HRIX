@@ -7,7 +7,7 @@ import {
   sanitizeLeadInput,
   type LeadType,
 } from "@/lib/leads/schema";
-import { sendLeadToWhatsApp } from "@/lib/whatsapp";
+import { sendLeadToWhatsApp } from "@/lib/whatsapp-server";
 
 export async function submitLead(request: NextRequest, type: LeadType) {
   let input: unknown;

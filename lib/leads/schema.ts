@@ -6,7 +6,7 @@ const requiredText = (max: number) =>
 const phone = z
   .string()
   .trim()
-  .regex(/^\+[1-9]\d{7,14}$/, "Enter a number with country code, e.g. +14155552671");
+  .regex(/^\+[1-9]\d{7,14}$/, "Enter + followed by 8–15 digits, including your country code");
 
 export const creatorLeadSchema = z
   .object({
