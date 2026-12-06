@@ -18,6 +18,9 @@ export async function consumeLeadRateLimit(request: NextRequest): Promise<boolea
     p_ip_hash: ipHash,
   });
 
-  if (error) throw new Error("Unable to apply lead rate limit.");
+  if (error) {
+    console.error("Unable to apply lead rate limit.", error.message);
+    throw new Error("Unable to apply lead rate limit.");
+  }
   return data === true;
 }

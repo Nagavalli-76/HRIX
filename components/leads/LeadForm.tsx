@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
@@ -51,10 +52,10 @@ const textareaClass =
   "w-full resize-y rounded-md border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-faint transition-colors focus-visible:border-violet";
 
 export function LeadForm({ type }: Props) {
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
-  const [submitted, setSubmitted] = useState<Record<string, string> | null>(null);
   const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState("");
   const submitting = useRef(false);
   const schema = type === "creator" ? creatorLeadSchema : brandLeadSchema;
@@ -155,38 +156,7 @@ export function LeadForm({ type }: Props) {
       return;
     }
 
-    setSubmitted(submittedData);
-  }
-
-  if (submitted) {
-    return (
-      <section
-        aria-live="polite"
-        className="rounded-xl border border-line-strong bg-surface/70 p-6 shadow-card sm:p-8"
-      >
-        <div className="mx-auto max-w-xl text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-violet/40 bg-violet/10 text-violet-soft">
-            <span aria-hidden="true" className="text-xl">✓</span>
-          </div>
-          <h2 className="text-title mt-5">Thank you. Our team will contact you shortly.</h2>
-          {whatsappFallbackUrl ? (
-            <Button
-              href={whatsappFallbackUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6"
-            >
-              Continue to WhatsApp
-            </Button>
-          ) : null}
-          {!whatsappFallbackUrl && !process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? (
-            <p className="mt-4 text-sm text-muted">
-              WhatsApp isn’t configured yet. Our team will be in touch shortly.
-            </p>
-          ) : null}
-        </div>
-      </section>
-    );
+    router.push("/thank-you");
   }
 
   function input(

@@ -60,15 +60,18 @@ export async function submitLead(request: NextRequest, type: LeadType) {
       .single();
 
     if (insertError || !lead) {
-      console.error("Unable to save lead to Supabase.");
+      console.error("Unable to save lead to Supabase.", insertError?.message ?? "No lead returned.");
       return NextResponse.json(
         { error: "We couldn’t save your details. Please try again." },
         { status: 500 },
       );
     }
     leadId = lead.id;
-  } catch {
-    console.error("Lead submission could not be completed.");
+  } catch (error) {
+    console.error(
+      "Lead submission could not be completed.",
+      error instanceof Error ? error.message : "Unknown server error.",
+    );
     return NextResponse.json(
       { error: "We couldn’t save your details. Please try again." },
       { status: 503 },
